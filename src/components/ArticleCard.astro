@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  tag: string;
+}
+const { title, description, tag } = Astro.props;
+---
+
+<article>
+  <small class="kicker">{tag}</small>
+  <h3>{title}</h3>
+  <p>{description}</p>
+</article>

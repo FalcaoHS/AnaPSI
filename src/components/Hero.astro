@@ -1,0 +1,45 @@
+---
+import StoryThread from "./StoryThread.astro";
+import { professional as p } from "../config/professional";
+---
+
+<section class="hero wrap">
+  <div class="intro">
+    <p class="kicker">
+      <i></i> Psicologia clínica
+    </p>
+    <h1>
+      Existe um espaço para tudo o que <em>você sente.</em>
+    </h1>
+    <p class="lead">
+      Um espaço de escuta, respeito e cuidado com a sua história, no seu tempo.
+    </p>
+    <div class="actions">
+      <a class="button" href="#contato">
+        Vamos conversar?
+      </a>
+      <a class="under" href="#psicoterapia">
+        Conheça a psicoterapia.
+      </a>
+    </div>
+  </div>
+  <figure class="portrait">
+    <img
+      src="/images/retrato-800.webp"
+      srcset="/images/retrato-480.webp 480w, /images/retrato-800.webp 800w, /images/retrato-1200.webp 1200w"
+      sizes="(max-width: 700px) 88vw, 38vw"
+      width="800"
+      height="1015"
+      fetchpriority="high"
+      alt="Ana Paula de macacão estampado, em pé entre as poltronas azuis de um teatro."
+    />
+    <StoryThread />
+    <figcaption>
+      {p.nome.valor} · CRP {p.crp.valor}
+    </figcaption>
+  </figure>
+</section>
+<div class="identity wrap">
+  {p.nome.valor} · {p.titulo.valor} · CRP {p.crp.valor}{" "}
+  <span> · {p.modalidades.valor}</span>
+</div>

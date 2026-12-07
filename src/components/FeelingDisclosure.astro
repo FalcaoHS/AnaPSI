@@ -1,0 +1,23 @@
+---
+interface Props {
+  question: string;
+  answer: string;
+}
+const { question, answer } = Astro.props;
+---
+
+<details>
+  <summary>
+    {question}
+    <span aria-hidden="true"></span>
+  </summary>
+  <p>{answer}</p>
+</details>
+<script>
+  document.querySelectorAll("details").forEach((item) => {
+    const button = item.querySelector("summary");
+    const sync = () => button?.setAttribute("aria-expanded", String(item.open));
+    sync();
+    item.addEventListener("toggle", sync);
+  });
+</script>

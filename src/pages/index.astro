@@ -1,0 +1,149 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import FeelingDisclosure from "../components/FeelingDisclosure.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import { getCollection } from "astro:content";
+import copy from "../../conteudo/01-copy.md?raw";
+import pages from "../../conteudo/02-paginas.md?raw";
+import { professional as p } from "../config/professional";
+const section = (text: string, heading: string) =>
+  text
+    .split("## " + heading + "\n")[1]
+    .split("\n## ")[0]
+    .trim();
+const home = copy.replaceAll("\r", "");
+const inner = pages.replaceAll("\r", "");
+const feelings = section(home, "Identificação")
+  .split("\n")
+  .filter((line) => line.startsWith("- "))
+  .map((line) => {
+    const end = line.indexOf(". ");
+    return { question: line.slice(2, end + 1), answer: line.slice(end + 2) };
+  });
+const bio = section(home, "Sobre").split("\n\n");
+const process = section(home, "Processo")
+  .split("\n")
+  .map((line) => line.split(": "));
+const faq = inner
+  .split("FAQ:\n")[1]
+  .split("\n##")[0]
+  .trim()
+  .split("\n")
+  .slice(0, 6)
+  .map((line) => {
+    const [, question, answer] = line.split("**");
+    return {
+      question,
+      answer: answer.trim().replaceAll(" (confirmado pelo Hudson)", ""),
+    };
+  });
+const articles = (await getCollection("reflexoes")).sort((a, b) =>
+  a.id.localeCompare(b.id),
+);
+---
+
+<Base>
+  <Hero />
+  <section class="pause">
+    <div aria-hidden="true" class="ornament">
+      ✳
+    </div>
+    <h2>Cada história merece ser ouvida.</h2>
+  </section>
+  <section class="wrap spread block">
+    <div>
+      <p class="kicker">Uma reflexão pessoal</p>
+      <h2>Como você tem se sentido ultimamente?</h2>
+      <p>Talvez alguma dessas frases faça sentido para você hoje.</p>
+    </div>
+    <div>
+      {feelings.map((item) => (
+        <FeelingDisclosure {...item} />
+      ))}
+      <p class="note">Uma reflexão pessoal, não uma avaliação psicológica.</p>
+    </div>
+  </section>
+  <section id="sobre" class="sand">
+    <div class="wrap spread block">
+      <img
+        class="about-photo"
+        src="/images/sobre-800.webp"
+        srcset="/images/sobre-480.webp 480w, /images/sobre-800.webp 800w, /images/sobre-1200.webp 1200w"
+        sizes="(max-width:700px) 85vw, 38vw"
+        width="800"
+        height="1067"
+        loading="lazy"
+        alt="Ana Paula de macacão vermelho no corredor de um teatro."
+      />
+      <div>
+        <p class="kicker">Sobre Ana Paula</p>
+        <h2>{bio[0]}</h2>
+        <p>
+          Olá, eu sou a {p.nome.valor}, psicóloga clínica, CRP {p.crp.valor}.
+        </p>
+        <p>{bio[2]}</p>
+        <details>
+          <summary>
+            Conheça mais sobre o meu trabalho<span aria-hidden="true"></span>
+          </summary>
+          {bio.slice(3, -1).map((line) => (
+            <p>{line}</p>
+          ))}
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="psicoterapia" class="wrap spread block">
+    <div>
+      <p class="kicker">Psicoterapia</p>
+      <h2>Um espaço de escuta e reflexão</h2>
+    </div>
+    <ol class="steps">
+      {process.map(([label, body]) => (
+        <li>
+          <h3>{label}</h3>
+          <p>{body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section id="reflexoes" class="journal">
+    <div class="wrap block">
+      <p class="kicker">Reflexões · [DEMO]</p>
+      <h2>Entre Pensamentos</h2>
+      <div class="editorial">
+        <img
+          src="/images/outono-480.webp"
+          srcset="/images/outono-480.webp 480w, /images/outono-800.webp 800w"
+          sizes="(max-width:700px) 88vw, 35vw"
+          loading="lazy"
+          width="480"
+          height="853"
+          alt="Ana Paula caminhando de costas por um caminho coberto de folhas de outono."
+        />
+        <div>
+          {articles.map(({ data }) => (
+            <ArticleCard
+              title={data.title}
+              description={data.description}
+              tag={data.tags[0]}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="primeira-sessao" class="wrap spread block">
+    <div>
+      <p class="kicker">Primeira sessão</p>
+      <h2>O primeiro encontro</h2>
+      <p>{inner.split("### No primeiro encontro\n")[1].split("\n\n")[0]}</p>
+    </div>
+    <div>
+      {faq.map((item) => (
+        <FeelingDisclosure {...item} />
+      ))}
+    </div>
+  </section>
+</Base>
