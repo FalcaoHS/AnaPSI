@@ -1,14 +1,56 @@
-<aside class="quiet-band" aria-labelledby="quiet-title">
-  <div>
-    <h2 id="quiet-title">
-      Cada história merece ser ouvida. <em>Inclusive a sua.</em>
-    </h2>
-  </div>
-  <div>
-    <p>Que tal dedicar alguns instantes a você?</p>
-    <button type="button" id="open-instant" aria-haspopup="dialog">
-      Vivenciar um momento de calma
+<aside class="sensory-invitation" aria-labelledby="quiet-title">
+  <div class="invitation-sheet">
+    <div class="invitation-heading">
+      <p class="rubric">UMA EXPERIÊNCIA SENSORIAL</p>
+      <h2 id="quiet-title">
+        O mundo pode esperar <em>um instante.</em>
+      </h2>
+    </div>
+    <button
+      type="button"
+      class="sensory-window"
+      aria-label="Abrir a prévia em tela cheia: Um instante para você"
+      aria-haspopup="dialog"
+      aria-controls="instant"
+    >
+      <span class="fabric">
+        <img
+          src={
+            import.meta.env.BASE_URL.replace(/\/$/, "") +
+            "/instante/luz-840.webp"
+          }
+          width="840"
+          height="472"
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
+      </span>
+      <svg class="play-mark" aria-hidden="true" viewBox="0 0 84 84">
+        <path
+          d="M43 5C64 4 79 22 79 42S62 79 40 79 4 61 5 41 21 6 43 5Z"
+          fill="#233125"
+          fill-opacity=".55"
+          stroke="currentColor"
+        />
+        <path d="M36 29L56 41 36 54Z" fill="currentColor" />
+      </svg>
     </button>
+    <div class="invitation-follow">
+      <p class="description">
+        Um pequeno refúgio de luz, movimento e sons da natureza, feito para
+        você.
+      </p>
+      <button
+        type="button"
+        id="open-instant"
+        aria-haspopup="dialog"
+        aria-controls="instant"
+      >
+        Quero viver esse momento <span aria-hidden="true">→</span>
+      </button>
+      <p class="postscript">Sem pressa. Sem compromisso. No seu ritmo.</p>
+    </div>
   </div>
 </aside>
 <dialog id="instant" aria-labelledby="instant-title">
@@ -49,45 +91,253 @@
   </div>
 </dialog>
 <script>
-  const trigger = document.querySelector<HTMLButtonElement>("#open-instant")!;
+  const invitation = document.querySelector<HTMLElement>(
+    ".sensory-invitation",
+  )!;
+  const preview =
+    invitation.querySelector<HTMLButtonElement>(".sensory-window")!;
   const dialog = document.querySelector<HTMLDialogElement>("#instant")!;
-  let loading = false;
-  trigger.addEventListener("click", async () => {
-    if (loading || dialog.open) return;
-    loading = true;
-    try {
-      const { enterInstant } = await import("../interactions/instant");
-      enterInstant(dialog, trigger);
-    } finally {
-      loading = false;
-    }
-  });
+  let visible = false,
+    loading = false;
+  function syncPreview() {
+    invitation.classList.toggle(
+      "in-view",
+      visible && !document.hidden && !dialog.open,
+    );
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPreview();
+  }).observe(invitation);
+  document.addEventListener("visibilitychange", syncPreview);
+  dialog.addEventListener("close", syncPreview);
+  for (const trigger of invitation.querySelectorAll<HTMLButtonElement>(
+    "button",
+  )) {
+    trigger.addEventListener("click", async () => {
+      if (loading || dialog.open) return;
+      loading = true;
+      try {
+        const { enterInstant } = await import("../interactions/instant");
+        const rect = preview.getBoundingClientRect();
+        enterInstant(dialog, trigger);
+        syncPreview();
+        if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+          dialog.classList.add("from-preview");
+          const entrance = dialog.animate(
+            [
+              {
+                transformOrigin: "0 0",
+                transform:
+                  "translate(" +
+                  rect.left +
+                  "px," +
+                  rect.top +
+                  "px) scale(" +
+                  rect.width / dialog.clientWidth +
+                  "," +
+                  rect.height / dialog.clientHeight +
+                  ")",
+              },
+              { transformOrigin: "0 0", transform: "none" },
+            ],
+            { duration: 660, easing: "cubic-bezier(.22,.68,.19,1)" },
+          );
+          const clean = () => {
+            entrance.cancel();
+            dialog.classList.remove("from-preview");
+            dialog.removeEventListener("close", clean);
+          };
+          dialog.addEventListener("close", clean, { once: true });
+          entrance.finished.then(clean, clean);
+        }
+      } finally {
+        loading = false;
+      }
+    });
+  }
 </script>
 <style>
-  .quiet-band {
-    background: #ded9c8 url("/images/sombra-folhas.webp") right center/auto 240%
-      no-repeat;
-    display: flex;
+  .sensory-invitation {
+    background: #263624 url("/images/papel.webp");
+    background-blend-mode: multiply;
+    color: #faf4df;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .sensory-invitation:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/images/sombra-folhas.webp") left center/cover no-repeat;
+    opacity: 0.45;
+  }
+  .invitation-sheet {
+    max-width: 1440px;
+    margin: auto;
+    min-height: 420px;
+    padding: 38px max(6%, 24px);
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    grid-template-rows: auto auto;
+    column-gap: 6%;
+    align-content: center;
+  }
+  .invitation-heading {
+    align-self: end;
+  }
+  .rubric {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: #dedab8;
+    margin: 0 0 15px;
+  }
+  .invitation-sheet h2 {
+    font-size: clamp(44px, 4.6vw, 71px);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    max-width: 14ch;
+  }
+  .invitation-sheet h2 em {
+    color: #e7d4aa;
+  }
+  .description {
+    max-width: 40ch;
+    margin: 17px 0 9px;
+    font-size: 1.03rem;
+  }
+  .postscript {
+    margin-top: 7px;
+    font:
+      italic 19px/1.25 "Cormorant Garamond",
+      Georgia;
+    color: #e1dec9;
+  }
+  .invitation-sheet button {
+    cursor: pointer;
+    color: inherit;
+  }
+  .invitation-sheet button:focus-visible {
+    outline: 3px solid #f3daa6;
+    outline-offset: 5px;
+  }
+  #open-instant {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #c4b68d;
+    min-height: 46px;
+    padding: 3px 0;
+    font:
+      500 24px/1.25 "Cormorant Garamond",
+      Georgia;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: clamp(28px, 8vw, 140px);
-    padding: clamp(32px, 4vw, 64px) 6vw;
-    color: #354335;
+    gap: 17px;
   }
-  .quiet-band h2 {
-    font-size: clamp(32px, 3.35vw, 51px);
-    letter-spacing: -0.04em;
-    line-height: 1.06;
+  .sensory-window {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    height: clamp(245px, 23vw, 335px);
+    background: #283021;
   }
-  .quiet-band h2 em {
+  .fabric {
+    position: absolute;
+    inset: -3%;
+    z-index: -1;
+    transition:
+      transform 0.8s ease,
+      filter 0.8s ease;
+  }
+  .fabric img {
     display: block;
-    color: #805140;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .quiet-band p {
-    font-size: 1rem;
-    margin-bottom: 2px;
+  .play-mark {
+    width: 68px;
+    height: 68px;
+    filter: drop-shadow(0 1px 8px #1c271d88);
   }
-  .quiet-band button,
+  #instant.from-preview::backdrop {
+    background: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fabric img {
+      animation: fabric-drift 16s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+    .in-view .fabric img {
+      animation-play-state: running;
+    }
+    @keyframes fabric-drift {
+      from {
+        transform: translate(-0.7%, 0.2%) scale(1.015) skewX(-1deg);
+      }
+      to {
+        transform: translate(1.3%, -0.6%) scale(1.055) skewX(1.6deg);
+      }
+    }
+    .play-mark {
+      transition: transform 0.65s ease;
+    }
+    .sensory-window:focus-visible .play-mark {
+      transform: scale(1.09);
+    }
+    @media (hover: hover) {
+      .sensory-window:hover .fabric {
+        transform: scale(1.035);
+        filter: brightness(1.12);
+      }
+      .sensory-window:hover .play-mark {
+        transform: scale(1.09);
+      }
+    }
+  }
+  @media (max-width: 680px) {
+    .invitation-sheet {
+      padding: 29px 22px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .invitation-heading {
+      align-self: stretch;
+    }
+    .invitation-sheet h2 {
+      font-size: clamp(42px, 11vw, 66px);
+      max-width: 15ch;
+    }
+    .rubric {
+      margin-bottom: 10px;
+    }
+    .sensory-window {
+      height: auto;
+      aspect-ratio: 1.95;
+      margin-top: 19px;
+    }
+    .play-mark {
+      width: 54px;
+      height: 54px;
+    }
+    .description {
+      margin-top: 16px;
+    }
+    .postscript {
+      font-size: 18px;
+    }
+  }
   #instant button {
     background: none;
     color: inherit;
@@ -99,9 +349,7 @@
     text-decoration: underline;
     text-underline-offset: 5px;
   }
-  .quiet-band button {
-    font-weight: 500;
-  }
+
   #instant {
     position: fixed;
     inset: 0;
@@ -231,13 +479,6 @@
     }
   }
   @media (max-width: 650px) {
-    .quiet-band {
-      display: block;
-      padding: 28px 22px;
-    }
-    .quiet-band > div + div {
-      margin-top: 16px;
-    }
     .instant-layout {
       padding: max(18px, env(safe-area-inset-top)) 22px
         max(18px, env(safe-area-inset-bottom));

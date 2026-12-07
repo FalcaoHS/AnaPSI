@@ -88,7 +88,11 @@ try {
         await page.evaluate(() =>
           performance
             .getEntriesByType("resource")
-            .some((e) => e.name.includes("/instante/")),
+            .some(
+              (e) =>
+                e.name.includes("/instante/") &&
+                !e.name.endsWith("/luz-840.webp"),
+            ),
         ),
         false,
       );
@@ -130,8 +134,14 @@ try {
         true,
       );
       assert.equal(await page.evaluate(() => scrollY), scroll);
-      await launcher.click();
+      const preview = page.locator(".sensory-window");
+      await preview.focus();
+      await preview.press("Space");
       await immersive.locator("[data-back]").click();
+      assert.equal(
+        await preview.evaluate((el) => document.activeElement === el),
+        true,
+      );
       await immersive.waitFor({ state: "hidden" });
     }
     if (path === "/reflexoes/") {
