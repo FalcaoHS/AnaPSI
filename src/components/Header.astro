@@ -4,10 +4,13 @@ import { professional as p } from "../config/professional";
 
 <header>
   <a class="identity" href="/">
-    <span class="sign">{p.nome.valor}</span>
-    <span class="id">
-      {p.titulo.valor} · CRP {p.crp.valor}
-    </span>
+    <img
+      src="/images/marca-horizontal.webp"
+      width="991"
+      height="220"
+      alt={p.nome.valor + " · " + p.titulo.valor}
+    />
+    <span class="id">CRP {p.crp.valor}</span>
   </a>
   <nav class="nav" aria-label="Principal">
     <a href="/sobre/">Sobre</a>
@@ -16,3 +19,17 @@ import { professional as p } from "../config/professional";
     <a href="/contato/">Contato</a>
   </nav>
 </header>
+
+<style>
+  .identity img {
+    display: block;
+    width: clamp(240px, 23vw, 310px);
+    height: auto;
+    max-width: 100%;
+  }
+  .identity .id {
+    margin-top: 4px;
+    margin-left: 37%;
+    font-size: 14px;
+  }
+</style>
