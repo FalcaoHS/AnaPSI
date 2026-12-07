@@ -5,9 +5,9 @@ import { professional as p } from "../config/professional";
 <header>
   <a class="identity" href="/">
     <img
-      src="/images/marca-horizontal.webp"
-      width="991"
-      height="220"
+      src="/images/marca-horizontal.svg"
+      width="938"
+      height="164"
       alt={p.nome.valor + " · " + p.titulo.valor}
     />
     <span class="id">CRP {p.crp.valor}</span>
@@ -21,15 +21,58 @@ import { professional as p } from "../config/professional";
 </header>
 
 <style>
-  .identity img {
-    display: block;
-    width: clamp(240px, 23vw, 310px);
-    height: auto;
+  header {
+    padding-block: 8px 7px;
+  }
+  .identity {
+    width: clamp(261px, 25vw, 337px);
     max-width: 100%;
   }
+  .identity img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
   .identity .id {
-    margin-top: 4px;
-    margin-left: 37%;
-    font-size: 14px;
+    margin: 2px 0 0 37%;
+    font:
+      500 0.79rem/1.25 "DM Sans",
+      system-ui,
+      sans-serif;
+    letter-spacing: 0.06em;
+  }
+  .nav a {
+    position: relative;
+    text-decoration: none;
+  }
+  .nav a:last-child {
+    color: var(--destaque);
+    font-weight: 500;
+  }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: 0;
+    right: 0;
+    bottom: 7px;
+    height: 5px;
+    background: url("/images/fio-menu.svg") center/100% 100% no-repeat;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .nav a:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav a::after {
+      transition: transform 0.24s ease-out;
+    }
+  }
+  @media (max-width: 750px) {
+    header {
+      gap: 2px;
+      padding-block: 9px 1px;
+    }
   }
 </style>

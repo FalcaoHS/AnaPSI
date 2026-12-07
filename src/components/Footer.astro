@@ -5,11 +5,16 @@ import { professional as p } from "../config/professional";
 <footer>
   <div class="wrap">
     <a class="sign" href="/">
-      {p.nome.valor}
+      <img
+        class="footer-brand"
+        src="/images/marca-marfim.svg"
+        width="938"
+        height="164"
+        alt={p.nome.valor + " · " + p.titulo.valor}
+        loading="lazy"
+      />
     </a>
-    <p>
-      {p.titulo.valor} · CRP {p.crp.valor}
-    </p>
+    <p>CRP {p.crp.valor}</p>
     <nav aria-label="Rodapé">
       <a href="/primeira-sessao/">Primeira sessão</a>
       <a href="/contato/">Contato</a>
@@ -22,3 +27,11 @@ import { professional as p } from "../config/professional";
     </p>
   </div>
 </footer>
+
+<style>
+  .footer-brand {
+    display: block;
+    width: min(270px, 100%);
+    height: auto;
+  }
+</style>
