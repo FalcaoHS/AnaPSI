@@ -11,8 +11,26 @@ const { title, description, heading = true, label } = Astro.props;
 
 <Base title={title + " | Ana Paula Santos"} description={description}>
   <article class="reading chapter wrap">
+    <a
+      class="home-return"
+      href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/"}
+    >
+      <span aria-hidden="true">←</span> Voltar ao início
+    </a>
     {label && <p class="folio small">{label}</p>}
     {heading && <h1>{title}</h1>}
     <slot />
   </article>
 </Base>
+
+<style>
+  .home-return {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-bottom: 12px;
+    color: var(--destaque);
+    font-size: 1rem;
+  }
+</style>
