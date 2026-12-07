@@ -1,0 +1,27 @@
+{
+  "name": "anapsi",
+  "version": "1.0.0",
+  "description": "Homepage editorial de Ana Paula Santos",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "npm run validate-production && astro build",
+    "build:preview": "astro build",
+    "preview": "astro preview",
+    "validate-production": "node scripts/validate-production.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "astro": "^5.18.2",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.9.3"
+  }
+}

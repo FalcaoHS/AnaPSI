@@ -1,0 +1,26 @@
+type Status = 'confirmado' | 'pendente' | 'demo';
+function campo<T>(valor: T, status: Status) { return { valor, status }; }
+export const professional = {
+  nome: campo('Ana Paula Santos','pendente'),
+  crp: campo('05/79600','pendente'),
+  titulo: campo('Psicóloga clínica','pendente'),
+  modalidades: campo('Atendimento em consultório e online, após o expediente','confirmado'),
+  bio: campo('conteudo/01-copy.md#sobre','demo'),
+  formacao: campo('Graduação em Psicologia e formação complementar em ABA','demo'),
+  abordagem: campo('Clínica, centrada na escuta','demo'),
+  areas: campo('conteudo/01-copy.md#áreas-de-atendimento-demo','demo'),
+  publico: campo('Adultos e jovens; orientação a famílias','demo'),
+  horarios: campo('Consultório em horário comercial; online à noite e sábados pela manhã','demo'),
+  cidade: campo(null,'pendente'), endereco: campo(null,'demo'),
+  whatsapp: campo<string | null>(null,'demo'),
+  mensagem: campo('Olá! Gostaria de informações sobre atendimento e disponibilidade.','confirmado'),
+  email: campo('anapaulasantospsi8@gmail.com','pendente'),
+  instagram: campo('https://www.instagram.com/anapaulasantospsi8/','pendente'),
+  linkedin: campo('https://linkedin.com/in/ana-paula-santos-529758374','pendente'),
+  duracaoSessao: campo('Cerca de 50 minutos','demo'),
+  valores: campo('Informados no primeiro contato','demo'),
+  cancelamento: campo('Avisar com pelo menos 24 horas de antecedência','demo'),
+  plataforma: campo('Chamada de vídeo por plataforma segura','demo'),
+  dominio: campo(null,'pendente'), fotos: campo('assets/instagram/','pendente'),
+  textos: campo('conteudo/','demo'), reflexoes: campo('conteudo/reflexoes/','demo'),
+};
