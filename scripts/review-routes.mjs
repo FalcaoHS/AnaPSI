@@ -79,12 +79,60 @@ try {
           .evaluate((e) => getComputedStyle(e, "::after").animationName),
         "none",
       );
-      await page.locator(".pause summary").click();
-      await page.locator(".pause button").click();
+      const launcher = page.locator("#open-instant");
+      const immersive = page.locator("#instant");
+      await launcher.scrollIntoViewIfNeeded();
+      await launcher.focus();
+      const scroll = await page.evaluate(() => scrollY);
       assert.equal(
-        await page.locator(".pause details").getAttribute("open"),
-        null,
+        await page.evaluate(() =>
+          performance
+            .getEntriesByType("resource")
+            .some((e) => e.name.includes("/instante/")),
+        ),
+        false,
       );
+      await launcher.press("Enter");
+      await immersive.waitFor({ state: "visible" });
+      assert.equal(
+        await immersive.locator("[data-motion]").innerText(),
+        "Retomar movimento",
+      );
+      assert.equal(
+        await page.evaluate(() =>
+          performance
+            .getEntriesByType("resource")
+            .some((e) => e.name.endsWith(".mp3")),
+        ),
+        false,
+      );
+      await immersive.locator("[data-next]").click();
+      assert.equal(
+        await immersive.locator("[data-phrase]").innerText(),
+        "Não existe pressa neste momento.",
+      );
+      await immersive.locator("[data-sound]").click();
+      await page.getByRole("button", { name: "Silenciar som" }).waitFor();
+      await immersive.locator("[data-sound]").click();
+      await immersive.locator("[data-motion]").click();
+      await page.getByRole("button", { name: "Pausar movimento" }).click();
+      const immersiveAudit = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      assert.deepEqual(
+        immersiveAudit.violations.map((v) => v.id),
+        [],
+      );
+      await page.keyboard.press("Escape");
+      await immersive.waitFor({ state: "hidden" });
+      assert.equal(
+        await launcher.evaluate((el) => document.activeElement === el),
+        true,
+      );
+      assert.equal(await page.evaluate(() => scrollY), scroll);
+      await launcher.click();
+      await immersive.locator("[data-back]").click();
+      await immersive.waitFor({ state: "hidden" });
     }
     if (path === "/reflexoes/") {
       await page.locator("select").selectOption("culpa");

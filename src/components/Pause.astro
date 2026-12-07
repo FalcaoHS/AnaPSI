@@ -1,32 +1,267 @@
-<aside class="pause">
-  <p class="annotation">Cada história merece ser ouvida.</p>
-  <details>
-    <summary>Fazer uma pausa para respirar</summary>
-    <div class="breath-garden" aria-hidden="true">
-      <svg viewBox="0 0 320 100" fill="none">
-        <g stroke="currentColor">
-          <path d="M5 89C73 88 92 22 157 42S237 90 310 15" />
-          <path d="M90 55Q98 24 125 20Q122 40 90 55ZM157 42Q172 65 200 62Q190 46 157 42ZM239 62Q242 38 267 28Q262 49 239 62Z" />
-        </g>
-      </svg>
-    </div>
-    <p>
-      Se quiser, repare em uma respiração, no seu ritmo. Você pode seguir a
-      leitura quando quiser. Se sentir desconforto, encerre a pausa.
-    </p>
-    <button type="button">Encerrar a pausa</button>
-  </details>
+<aside class="quiet-band" aria-labelledby="quiet-title">
+  <div>
+    <h2 id="quiet-title">
+      Cada história merece ser ouvida. <em>Inclusive a sua.</em>
+    </h2>
+  </div>
+  <div>
+    <p>Que tal dedicar alguns instantes a você?</p>
+    <button type="button" id="open-instant" aria-haspopup="dialog">
+      Vivenciar um momento de calma
+    </button>
+  </div>
 </aside>
+<dialog id="instant" aria-labelledby="instant-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="instant-layout">
+    <div class="instant-top">
+      <h2 id="instant-title" tabindex="-1" autofocus>
+        Um instante para você
+      </h2>
+      <button type="button" data-end>
+        Encerrar experiência
+      </button>
+    </div>
+    <div class="instant-poem">
+      <svg aria-hidden="true" viewBox="0 0 200 35" fill="none">
+        <path
+          d="M0 32C30 31 62 9 90 11C121 14 101 34 90 25C76 13 120 1 148 7S177 14 200 1"
+          stroke="currentColor"
+        />
+      </svg>
+      <p data-phrase>Esteja aqui.</p>
+    </div>
+    <div class="instant-controls">
+      <button type="button" data-sound>
+        Ativar som
+      </button>
+      <button type="button" data-motion>
+        Pausar movimento
+      </button>
+      <button type="button" data-next>
+        Próxima frase
+      </button>
+      <button type="button" data-back>
+        Retornar à leitura
+      </button>
+    </div>
+    <span class="instant-status" role="status"></span>
+  </div>
+</dialog>
 <script>
-  document
-    .querySelectorAll<HTMLButtonElement>(".pause button")
-    .forEach((button) =>
-      button.addEventListener("click", () => {
-        const item = button.closest("details");
-        if (item) {
-          item.open = false;
-          item.querySelector("summary")?.focus();
-        }
-      }),
-    );
+  const trigger = document.querySelector<HTMLButtonElement>("#open-instant")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#instant")!;
+  let loading = false;
+  trigger.addEventListener("click", async () => {
+    if (loading || dialog.open) return;
+    loading = true;
+    try {
+      const { enterInstant } = await import("../interactions/instant");
+      enterInstant(dialog, trigger);
+    } finally {
+      loading = false;
+    }
+  });
 </script>
+<style>
+  .quiet-band {
+    background: #ded9c8 url("/images/sombra-folhas.webp") right center/auto 240%
+      no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(28px, 8vw, 140px);
+    padding: clamp(32px, 4vw, 64px) 6vw;
+    color: #354335;
+  }
+  .quiet-band h2 {
+    font-size: clamp(32px, 3.35vw, 51px);
+    letter-spacing: -0.04em;
+    line-height: 1.06;
+  }
+  .quiet-band h2 em {
+    display: block;
+    color: #805140;
+  }
+  .quiet-band p {
+    font-size: 1rem;
+    margin-bottom: 2px;
+  }
+  .quiet-band button,
+  #instant button {
+    background: none;
+    color: inherit;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    min-height: 44px;
+    padding: 6px 0;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .quiet-band button {
+    font-weight: 500;
+  }
+  #instant {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    color: #fffaef;
+    background: #202c20;
+    isolation: isolate;
+  }
+  #instant::backdrop {
+    background: #202c20;
+  }
+  #instant canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+  }
+  .instant-layout {
+    min-height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    padding: clamp(20px, 4vw, 60px) 6vw;
+    background: linear-gradient(
+      180deg,
+      rgba(16, 24, 16, 0.68),
+      transparent 27%,
+      transparent 47%,
+      rgba(16, 24, 16, 0.9) 100%
+    );
+  }
+  .instant-top,
+  .instant-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .instant-top h2 {
+    font:
+      italic clamp(24px, 2.4vw, 37px)/1.1 "Cormorant Garamond",
+      Georgia,
+      serif;
+    letter-spacing: -0.02em;
+    color: inherit;
+  }
+  .instant-top h2:focus {
+    outline: 0;
+  }
+  .instant-controls {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    border-top: 1px solid #dadcc668;
+    padding-top: 10px;
+    gap: 8px 32px;
+  }
+  .instant-controls [data-back] {
+    margin-left: auto;
+  }
+  #instant button {
+    font-size: 1rem;
+  }
+  #instant button:focus-visible {
+    outline: 2px solid #fff3d6;
+    outline-offset: 4px;
+  }
+  .instant-poem {
+    align-self: end;
+    max-width: 18ch;
+    font:
+      500 clamp(58px, 7.5vw, 118px)/0.98 "Cormorant Garamond",
+      Georgia,
+      serif;
+    letter-spacing: -0.055em;
+    margin: 14vh 0 6vh;
+    text-shadow: 0 1px 14px #1a2115;
+  }
+  .instant-poem svg {
+    display: block;
+    width: 118px;
+    height: 30px;
+    margin-bottom: 14px;
+    color: #d1c49d;
+  }
+  .instant-poem p {
+    margin: 0;
+  }
+  .instant-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #instant[open] {
+      animation: arrive 0.65s ease-out both;
+    }
+    #instant.leaving {
+      animation: depart 0.38s ease-in both;
+    }
+    @keyframes arrive {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes depart {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+  }
+  @media (max-width: 650px) {
+    .quiet-band {
+      display: block;
+      padding: 28px 22px;
+    }
+    .quiet-band > div + div {
+      margin-top: 16px;
+    }
+    .instant-layout {
+      padding: max(18px, env(safe-area-inset-top)) 22px
+        max(18px, env(safe-area-inset-bottom));
+    }
+    .instant-top {
+      align-items: start;
+    }
+    .instant-top h2 {
+      max-width: 8ch;
+    }
+    .instant-poem {
+      font-size: clamp(46px, 13vw, 72px);
+      margin-bottom: 5vh;
+    }
+    .instant-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 12px;
+    }
+    .instant-controls button {
+      text-align: left;
+    }
+    .instant-controls [data-back] {
+      margin-left: 0;
+    }
+  }
+</style>
