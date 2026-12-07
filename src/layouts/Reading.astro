@@ -7,16 +7,39 @@ interface Props {
   label?: string;
 }
 const { title, description, heading = true, label } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
+const names: Record<string, string> = {
+  sobre: "Sobre",
+  psicoterapia: "Psicoterapia",
+  "primeira-sessao": "Primeira sessão",
+  contato: "Contato",
+  privacidade: "Privacidade",
+  reflexoes: "Reflexões",
+};
+const parts = Astro.url.pathname.slice(base.length).split("/").filter(Boolean);
+const article = parts[0] === "reflexoes" && parts.length > 1;
+const current = article ? title : (names[parts[0]] ?? "Página não encontrada");
 ---
 
 <Base title={title + " | Ana Paula Santos"} description={description}>
   <article class="reading chapter wrap">
-    <a
-      class="home-return"
-      href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/"}
-    >
-      <span aria-hidden="true">←</span> Voltar ao início
-    </a>
+    <nav class="crumbs" aria-label="Localização">
+      <ol>
+        <li>
+          <a href={base}>Início</a>
+        </li>
+        {article && (
+          <li>
+            <span aria-hidden="true">›</span>
+            <a href={base + "reflexoes/"}>Reflexões</a>
+          </li>
+        )}
+        <li>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{current}</span>
+        </li>
+      </ol>
+    </nav>
     {label && <p class="folio small">{label}</p>}
     {heading && <h1>{title}</h1>}
     <slot />
@@ -24,13 +47,28 @@ const { title, description, heading = true, label } = Astro.props;
 </Base>
 
 <style>
-  .home-return {
+  .crumbs {
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+  }
+  .crumbs ol {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .crumbs li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+  }
+  .crumbs a {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
     min-height: 44px;
-    margin-bottom: 12px;
     color: var(--destaque);
-    font-size: 1rem;
   }
 </style>
