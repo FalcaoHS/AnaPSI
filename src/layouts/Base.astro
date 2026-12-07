@@ -12,7 +12,7 @@ const {
   description = "Um espaço de escuta, respeito e cuidado com a sua história, no seu tempo.",
 } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site || Astro.url);
-const prod = import.meta.env.SITE_RELEASE === "production";
+const prod = import.meta.env.MODE === "release";
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -47,7 +47,11 @@ const graph = {
       property="og:image"
       content={new URL("/images/ana-cafe-509.webp", url)}
     />
-    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(graph)}
+    />
   </head>
   <body>
     <a class="skip" href="#principal">

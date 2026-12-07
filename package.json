@@ -5,11 +5,11 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "npm run validate-production && astro build",
-    "build:preview": "astro build",
+    "build": "npm run validate-production && astro build --mode release && node scripts/validate-production.mjs --output && node scripts/security-headers.mjs",
+    "build:preview": "astro build && node scripts/security-headers.mjs",
     "preview": "astro preview",
     "validate-production": "node scripts/validate-production.mjs",
-    "test": "node scripts/review-home.mjs",
+    "test": "node scripts/review-home.mjs && node scripts/review-routes.mjs",
     "lint": "prettier --check src scripts astro.config.mjs --plugin prettier-plugin-astro --ignore-path .prettierignore"
   },
   "type": "module",

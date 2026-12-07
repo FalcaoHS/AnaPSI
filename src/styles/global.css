@@ -48,16 +48,9 @@ h2,
   isolation: isolate;
   overflow: hidden;
 }
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes light {
-    to {
-      transform: translate(0.65%, 0.3%) rotate(0.45deg);
-    }
-  }
-}
+
 header,
-.scene,
-.second {
+.scene {
   max-width: 1440px;
   margin: auto;
 }
@@ -161,58 +154,7 @@ h1 em {
   font-size: 14px;
   margin-top: 6px;
 }
-.bottom {
-  background: #e5e8dc url(/images/papel.webp);
-  background-blend-mode: multiply;
-  border-top: 1px solid #8b968650;
-}
-.second {
-  padding: 32px 6.4% 60px;
-}
-.second .folio {
-  color: #344737;
-}
-.spread {
-  position: relative;
-  margin-top: 26px;
-  display: grid;
-  grid-template-columns: 44% 1fr;
-  column-gap: 7%;
-  align-items: center;
-}
-.room {
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
-  display: block;
-}
-.essay h2 {
-  font-size: clamp(48px, 4.5vw, 76px);
-  line-height: 1.01;
-  letter-spacing: -0.05em;
-  max-width: 15ch;
-}
-.essay p {
-  margin-top: 19px;
-  max-width: 38ch;
-}
-.sprig {
-  width: 98px;
-  color: #687554;
-  display: block;
-  margin: 0 0 14px;
-}
-.sprig svg {
-  display: block;
-  width: 100%;
-}
-.note {
-  font:
-    italic 24px "Cormorant Garamond",
-    Georgia;
-  color: #78523d;
-  margin-top: 14px;
-}
+
 @media (max-width: 750px) {
   body {
     font-size: 16px;
@@ -265,7 +207,9 @@ h1 em {
     max-width: 34ch;
   }
   .portrait {
-    position: static;
+    position: relative;
+    right: auto;
+    top: auto;
     width: 100%;
     height: auto;
     grid-column: 2;
@@ -290,41 +234,6 @@ h1 em {
   .purpose {
     font-size: 14px;
     line-height: 1.5;
-  }
-  .second {
-    padding: 23px 22px 38px;
-  }
-  .spread {
-    margin-top: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .essay {
-    display: contents;
-  }
-  .essay h2 {
-    order: -2;
-    font-size: 43px;
-    max-width: 17ch;
-  }
-  .room {
-    height: 215px;
-    margin-top: 17px;
-  }
-  .sprig {
-    width: 51px;
-    align-self: flex-end;
-    margin: -38px 5px 0;
-    position: relative;
-    background: #e6e8dc;
-    padding: 3px;
-  }
-  .essay p {
-    margin-top: 14px;
-  }
-  .note {
-    font-size: 21px;
   }
 }
 @media (max-width: 750px) {
@@ -816,4 +725,28 @@ summary:focus-visible {
   .folio {
     margin-bottom: 16px;
   }
+}
+
+@media (max-width: 750px) {
+  .scene .portrait {
+    position: relative;
+    right: auto;
+    top: auto;
+  }
+  .invitation .contact {
+    font-size: clamp(20px, 5.6vw, 26px);
+  }
+}
+
+.topic-filter {
+  margin: 22px 0;
+}
+.topic-filter select {
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  margin-left: 10px;
 }

@@ -17,7 +17,32 @@ const articles = (await getCollection("reflexoes")).sort((a, b) =>
     calma e, quem sabe, se reconhecer em alguma parte.
   </p>
   <p class="review">Rascunhos em revisão · [DEMO]</p>
+  <div class="topic-filter" hidden>
+    <label for="tema">Ler por tema</label>{" "}
+    <select id="tema">
+      <option value="">Todos os temas</option>
+      {[...new Set(articles.flatMap((a) => a.data.tags))].sort().map((tag) => (
+        <option>{tag}</option>
+      ))}
+    </select>
+  </div>
   {articles.map(({ data }) => (
-    <ArticleCard {...data} tag={data.tags[0]} />
+    <div data-temas={JSON.stringify(data.tags)}>
+      <ArticleCard {...data} tag={data.tags[0]} />
+    </div>
   ))}
 </Reading>
+
+<script>
+  const filter = document.querySelector<HTMLSelectElement>("#tema");
+  if (filter) {
+    filter.parentElement!.hidden = false;
+    filter.addEventListener("change", () => {
+      document.querySelectorAll<HTMLElement>("[data-temas]").forEach((item) => {
+        item.hidden =
+          !!filter.value &&
+          !JSON.parse(item.dataset.temas!).includes(filter.value);
+      });
+    });
+  }
+</script>

@@ -20,6 +20,19 @@ for (const dir of ["conteudo/reflexoes", "src/content/reflexoes"]) {
       issues.push(dir + "/" + file);
   }
 }
+if (process.argv.includes("--output")) {
+  for (const path of readdirSync("dist", { recursive: true }).filter((file) =>
+    file.endsWith(".html"),
+  )) {
+    const html = readFileSync("dist/" + path, "utf8");
+    if (
+      /\[DEMO\b|Rascunho para demonstração|Rascunhos em revisão|Texto em revisão/i.test(
+        html,
+      )
+    )
+      issues.push("Texto de demonstração em " + path);
+  }
+}
 if (issues.length) {
   console.error("Produção bloqueada:\n" + issues.join("\n"));
   process.exitCode = 1;
