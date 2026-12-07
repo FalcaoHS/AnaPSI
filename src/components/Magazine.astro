@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "./ArticleCard.astro";
+const articles = (await getCollection("reflexoes")).sort((a, b) =>
+  a.id.localeCompare(b.id),
+);
+const lead = articles.find((a) => a.id === "mudar-de-rota") ?? articles[0];
+---
+
+<section class="magazine">
+  <div class="wrap chapter">
+    <div class="mag-head">
+      <p class="folio small">05 — Reflexões</p>
+      <h2>
+        Entre <em>Pensamentos</em>
+      </h2>
+      {articles.some((a) => !a.data.approved) && (
+        <small>Textos em revisão profissional</small>
+      )}
+    </div>
+    {lead && (
+      <article class="cover-story">
+        <img
+          src="/images/outono-800.webp"
+          srcset="/images/outono-480.webp 480w, /images/outono-800.webp 800w, /images/outono-1200.webp 1200w"
+          sizes="(max-width:750px) 95vw,56vw"
+          width="800"
+          height="1422"
+          loading="lazy"
+          alt="Um caminho entre árvores de outono, com folhas espalhadas pelo chão."
+        />
+        <div>
+          <small>{lead.data.tags[0]}</small>
+          <h3>
+            <a href={"/reflexoes/" + lead.data.slug + "/"}>{lead.data.title}</a>
+          </h3>
+          <p>{lead.data.description}</p>
+        </div>
+      </article>
+    )}
+    <div class="contents">
+      {articles
+        .filter((a) => a.id !== lead?.id)
+        .map(({ data }) => (
+          <ArticleCard {...data} tag={data.tags[0]} />
+        ))}
+    </div>
+    <a href="/reflexoes/">Todas as reflexões</a>
+  </div>
+</section>

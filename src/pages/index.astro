@@ -1,16 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
-import StoryThread from "../components/StoryThread.astro";
+import "../styles/home-chapters.css";
 import FeelingDisclosure from "../components/FeelingDisclosure.astro";
-import Credentials from "../components/Credentials.astro";
+import ProfileChapter from "../components/ProfileChapter.astro";
+import TherapyThread from "../components/TherapyThread.astro";
+import ClosingScene from "../components/ClosingScene.astro";
+import Magazine from "../components/Magazine.astro";
 import Pause from "../components/Pause.astro";
-import ArticleCard from "../components/ArticleCard.astro";
-import { getCollection } from "astro:content";
-import { feelings, processSteps, faq, encounter } from "../config/editorial";
-const articles = (await getCollection("reflexoes")).sort((a, b) =>
-  a.id.localeCompare(b.id),
-);
+import { feelings, faq, encounter } from "../config/editorial";
 ---
 
 <Base>
@@ -46,55 +44,25 @@ const articles = (await getCollection("reflexoes")).sort((a, b) =>
       </div>
     </div>
   </section>
-  <section class="chapter wrap profile">
-    <p class="folio small">03 — Quem vai ouvir você</p>
-    <StoryThread kind="escuta" />
-    <h2>
-      Antes de qualquer técnica, existe um <em>encontro humano.</em>
-    </h2>
-    <Credentials />
-    <a href="/sobre/">Conheça Ana Paula</a>
-  </section>
+  <ProfileChapter />
+  <TherapyThread />
   <Pause />
-  <section class="chapter wrap process">
-    <p class="folio small">04 — A psicoterapia</p>
-    <h2>Um espaço de escuta e reflexão</h2>
-    <ol>
-      {processSteps.map(([title, body]) => (
-        <li>
-          <h3>{title}</h3>
-          <p>{body}</p>
-        </li>
+  <Magazine />
+  <section class="wrap chapter first-meeting">
+    <div>
+      <p class="folio small">06 — O primeiro passo</p>
+      <h2>
+        O primeiro <em>encontro.</em>
+      </h2>
+      <p>{encounter}</p>
+      <a href="/primeira-sessao/">Sobre a primeira sessão</a>
+    </div>
+    <div>
+      <h3>Ainda tem dúvidas?</h3>
+      {faq.slice(0, 4).map((item) => (
+        <FeelingDisclosure {...item} />
       ))}
-    </ol>
-    <a href="/psicoterapia/">Conheça a psicoterapia.</a>
-  </section>
-  <section class="journal">
-    <div class="wrap chapter">
-      <p class="folio small">05 — Reflexões</p>
-      <h2>Entre Pensamentos</h2>
-      <p class="review">Rascunhos em revisão · [DEMO]</p>
-      {articles.map(({ data }) => (
-        <ArticleCard {...data} tag={data.tags[0]} />
-      ))}
-      <a href="/reflexoes/">Todas as reflexões</a>
     </div>
   </section>
-  <section class="chapter wrap letter">
-    <p class="folio small">06 — O primeiro passo</p>
-    <h2>O primeiro encontro</h2>
-    <p>{encounter}</p>
-    <a href="/primeira-sessao/">Sobre a primeira sessão</a>
-    {faq.slice(0, 4).map((item) => (
-      <FeelingDisclosure {...item} />
-    ))}
-    <h3>Ainda tem dúvidas?</h3>
-    <p>
-      Você pode entrar em contato para conhecer a proposta de atendimento e
-      verificar a disponibilidade.
-    </p>
-    <a class="contact" href="/contato/">
-      Vamos conversar?
-    </a>
-  </section>
+  <ClosingScene />
 </Base>

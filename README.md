@@ -21,3 +21,5 @@ A prévia inclui rascunhos com noindex. Para preparar produção, revise fotos, 
 - Retrato do café oriundo de assets/instagram/2026-12-01-cafe.jpg. Apenas recorte e otimização WebP. Origem e pendências em design/03-fotos.md e assets/instagram/urls.txt. As demais fotos do kit conservam as mesmas condições.
 - A poltrona e o papel são ativos ilustrativos gerados para o estudo aprovado em docs/direcao-artistica/entre-paginas. A projeção de folhas deriva da luz do estudo. A sombra de caixilho e os desenhos do fio são composições locais. O ambiente não é identificado como consultório da profissional.
 - Fontes Cormorant Garamond e DM Sans servidas localmente via Fontsource. Os termos OFL estão nos arquivos LICENSE dos dois pacotes e em public/licencas/.
+
+A apresentação usa a foto real da Ana Paula com o notebook como pôster. Quando houver gravação aprovada, preencha apresentacao com os caminhos do MP4, legendas WebVTT e transcrição. O encerramento usa uma imagem ambiental de porta aberta gerada no ImageGen.

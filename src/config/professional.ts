@@ -11,6 +11,13 @@ export const professional = {
     "confirmado",
   ),
   bio: campo("conteudo/01-copy.md#sobre", "demo"),
+  trajetoria: campo<string | null>(null, "pendente"),
+  principios: campo<string | null>(null, "pendente"),
+  apresentacao: campo<{
+    arquivo: string;
+    legendas: string;
+    transcricao: string;
+  } | null>(null, "pendente"),
   formacao: campo(
     "Graduação em Psicologia e formação complementar em ABA",
     "demo",

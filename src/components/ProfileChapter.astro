@@ -1,0 +1,54 @@
+---
+import Credentials from "./Credentials.astro";
+import StoryThread from "./StoryThread.astro";
+import { professional as p } from "../config/professional";
+const video =
+  p.apresentacao.status === "confirmado" ? p.apresentacao.valor : null;
+---
+
+<section class="listening">
+  <div class="wrap chapter listening-grid">
+    <p class="folio small">03 — Quem vai ouvir você</p>
+    <h2>
+      Antes de qualquer técnica, existe um <em>encontro humano.</em>
+    </h2>
+    <figure class="presentation-media">
+      {video ? (
+        <div>
+          <video
+            controls
+            preload="none"
+            poster="/images/mesa-800.webp"
+            aria-label="Apresentação de Ana Paula Santos"
+          >
+            <source src={video.arquivo} type="video/mp4" />
+            <track
+              kind="captions"
+              src={video.legendas}
+              srclang="pt-BR"
+              label="Português"
+              default
+            />
+          </video>
+          <a href={video.transcricao}>Transcrição da apresentação</a>
+        </div>
+      ) : (
+        <img
+          src="/images/mesa-800.webp"
+          srcset="/images/mesa-480.webp 480w, /images/mesa-800.webp 800w"
+          sizes="(max-width:750px) 80vw,36vw"
+          width="800"
+          height="825"
+          loading="lazy"
+          alt="Ana Paula sentada à mesa com o notebook aberto."
+        />
+      )}
+      <figcaption>{p.nome.valor}</figcaption>
+    </figure>
+    <div class="listening-info">
+      <StoryThread kind="escuta" />
+      <Credentials />
+      <a href="/sobre/">Conheça Ana Paula</a>
+    </div>
+  </div>
+</section>

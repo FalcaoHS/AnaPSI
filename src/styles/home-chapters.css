@@ -1,0 +1,455 @@
+/* The light opening gives way to the portrait, the winding route, then the open doorway. */
+.opening .contact:hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+.feelings details[open] > p {
+  border-inline-start: 2px solid #9b745d;
+  padding: 2px 0 2px 18px;
+  max-width: 58ch;
+}
+.feelings small,
+.mag-head small,
+.cover-story small,
+.contents .entry small {
+  font-size: 0.96rem;
+}
+.listening {
+  background: #263e33 url("/images/papel.webp");
+  background-blend-mode: multiply;
+  color: #faf4e7;
+}
+.listening-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 9%;
+  align-items: start;
+}
+.listening .folio {
+  grid-column: 1/-1;
+  color: #e5ceb7;
+}
+.listening .folio:before {
+  background: currentColor;
+}
+.listening h2 {
+  grid-column: 1;
+  max-width: 14ch;
+  margin-bottom: 24px;
+}
+.listening h2 em {
+  color: #e2af93;
+}
+.presentation-media {
+  grid-column: 2;
+  grid-row: 2/4;
+  position: relative;
+  width: 92%;
+  justify-self: end;
+}
+.presentation-media img,
+.presentation-media video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4/4.1;
+  object-fit: cover;
+}
+.presentation-media figcaption {
+  text-align: right;
+  font:
+    italic 28px "Cormorant Garamond",
+    Georgia;
+  margin-top: 10px;
+}
+.listening-info {
+  position: relative;
+  border-top: 1px solid #9eaa994d;
+  padding-right: 55px;
+}
+.listening-info .fio {
+  position: absolute;
+  right: 0;
+  top: 12px;
+  width: 78px;
+  color: #b5b994;
+}
+.listening .credentials dt {
+  color: #e1c5ac;
+  font-size: 0.95rem;
+}
+.listening a,
+.magazine a,
+.first-meeting a,
+.journey-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.listening a:focus-visible,
+.closing-copy a:focus-visible {
+  outline-color: #fff5da;
+}
+.journey {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 5%;
+  align-items: start;
+}
+.journey-heading h2 {
+  max-width: 11ch;
+  margin-bottom: 18px;
+}
+.route-drawing {
+  position: relative;
+}
+.route-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: #aa735b;
+}
+.route-drawing ol {
+  list-style: none;
+  padding: 0 0 68px;
+  margin: 0;
+  display: grid;
+  gap: 30px;
+}
+.route-drawing li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  position: relative;
+}
+.route-drawing li:nth-child(2) {
+  margin-left: 14%;
+}
+.route-drawing li:nth-child(3) {
+  margin-left: 26%;
+}
+.route-drawing li:nth-child(4) {
+  margin-left: 8%;
+}
+.milestone {
+  display: grid;
+  place-items: center;
+  border: 1px solid #98644d;
+  color: #794936;
+  background: #f7f4eb;
+  border-radius: 50%;
+  width: 41px;
+  height: 41px;
+  font: italic 21px Georgia;
+}
+.route-drawing li p {
+  margin: 10px 0 0;
+}
+.route-drawing li h3 {
+  font-size: clamp(29px, 2.8vw, 44px);
+}
+.pause {
+  background: #e9dfd1 url("/images/sombra-folhas.webp") right center / auto 170%
+    no-repeat;
+  background-blend-mode: multiply;
+}
+.breath-garden {
+  position: relative;
+  max-width: 360px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+.breath-garden:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/sombra-janela.webp") center/cover;
+  z-index: -1;
+}
+.breath-garden svg {
+  display: block;
+  width: 100%;
+  height: 94px;
+  color: #637353;
+  stroke-width: 1.4;
+}
+.magazine {
+  background: #ededdf url("/images/papel.webp");
+  background-blend-mode: multiply;
+}
+.mag-head {
+  position: relative;
+  border-block-end: 1px solid var(--rule);
+  padding-bottom: 15px;
+}
+.mag-head h2 {
+  font-size: clamp(55px, 7.8vw, 112px);
+}
+.mag-head small {
+  display: block;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.cover-story {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 5%;
+  align-items: center;
+  margin: 26px 0 28px;
+}
+.cover-story img {
+  display: block;
+  width: 100%;
+  height: clamp(270px, 30vw, 440px);
+  object-fit: cover;
+  object-position: center 59%;
+}
+.cover-story h3 {
+  font-size: clamp(38px, 4.2vw, 70px);
+  margin: 10px 0 12px;
+  line-height: 1.02;
+}
+.cover-story h3 a,
+.contents h3 a {
+  text-decoration: none;
+}
+.cover-story h3 a:hover,
+.contents h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.contents {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+}
+.contents .entry {
+  display: block;
+}
+.contents h3 {
+  margin: 8px 0;
+}
+.contents .entry p {
+  margin-bottom: 0;
+}
+.first-meeting {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 9%;
+}
+.first-meeting h3 {
+  margin-bottom: 20px;
+}
+.closing-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #3c4330;
+  color: #fff8e9;
+  isolation: isolate;
+  min-height: clamp(470px, 44vw, 720px);
+}
+.closing-scene img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.closing-copy {
+  margin-left: max(6vw, calc((100% - 1220px) / 2));
+  width: 36%;
+  padding: 55px 0;
+  text-shadow: 0 1px 4px #282817;
+}
+.closing-copy h2 {
+  font-size: clamp(45px, 5.2vw, 88px);
+}
+.closing-copy h2 em {
+  color: #fff1cb;
+}
+.closing-copy p {
+  margin: 24px 0 12px;
+  max-width: 30ch;
+  font-size: 1.12rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feelings details[open] > p,
+  .first-meeting details[open] > p {
+    animation: unfold 0.3s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0.45;
+      transform: translateY(-3px);
+    }
+  }
+  .pause details[open] .breath-garden svg {
+    animation: leaf-breeze 9s ease-in-out alternate infinite;
+  }
+  @keyframes leaf-breeze {
+    from {
+      transform: rotate(-1deg) scale(0.97);
+    }
+    to {
+      transform: rotate(1deg) scale(1.03);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .route-line path {
+      stroke-dasharray: 1;
+      animation: draw-route linear both;
+      animation-timeline: view();
+      animation-range: entry 10% exit 80%;
+    }
+    @keyframes draw-route {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+}
+@media (max-width: 750px) {
+  .listening-grid {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 12px 15px;
+  }
+  .listening .folio {
+    margin: 0;
+  }
+  .listening h2 {
+    grid-column: 1/-1;
+    font-size: clamp(40px, 11vw, 64px);
+    max-width: 17ch;
+    margin: 4px 0 16px;
+  }
+  .presentation-media {
+    grid-row: 3;
+    grid-column: 1;
+    width: 100%;
+    align-self: center;
+  }
+  .presentation-media img {
+    aspect-ratio: 0.78;
+    object-position: 55% 50%;
+  }
+  .presentation-media figcaption {
+    font-size: 21px;
+  }
+  .listening-info {
+    grid-row: 3;
+    grid-column: 2;
+    padding: 0;
+    border: 0;
+  }
+  .listening-info .fio {
+    position: static;
+    width: 65px;
+    height: 45px;
+  }
+  .listening .credentials {
+    margin: 6px 0;
+  }
+  .listening .credentials dt {
+    font-size: 14px;
+  }
+  .listening .credentials dd {
+    font-size: 16px;
+  }
+  .journey {
+    display: block;
+  }
+  .journey-heading h2 {
+    max-width: 16ch;
+    margin-bottom: 3px;
+  }
+  .route-drawing {
+    margin-top: 24px;
+  }
+  .route-drawing li {
+    grid-template-columns: 34px 1fr;
+    gap: 11px;
+  }
+  .route-drawing li:nth-child(2) {
+    margin-left: 7%;
+  }
+  .route-drawing li:nth-child(3) {
+    margin-left: 11%;
+  }
+  .route-drawing li:nth-child(4) {
+    margin-left: 3%;
+  }
+  .milestone {
+    width: 33px;
+    height: 33px;
+    font-size: 17px;
+  }
+  .route-drawing li h3 {
+    font-size: 30px;
+  }
+  .route-drawing ol {
+    gap: 24px;
+  }
+  .cover-story {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .cover-story img {
+    aspect-ratio: 1.55;
+    height: auto;
+  }
+  .cover-story > div {
+    background: #ededdf;
+    margin: -20px 0 0 12px;
+    position: relative;
+    padding: 16px 10px 0 14px;
+  }
+  .contents,
+  .first-meeting {
+    display: block;
+  }
+  .contents .entry {
+    padding: 16px 0;
+  }
+  .first-meeting h3 {
+    margin-top: 24px;
+  }
+  .closing-scene {
+    display: block;
+    min-height: 0;
+    background: #394735;
+  }
+  .closing-scene img {
+    display: block;
+    position: static;
+    height: 250px;
+    object-position: 75% center;
+  }
+  .closing-copy {
+    width: auto;
+    margin: 0;
+    padding: 28px 22px 34px;
+    text-shadow: none;
+  }
+  .closing-copy h2 {
+    max-width: 13ch;
+  }
+  .closing-copy p {
+    margin: 15px 0 8px;
+  }
+}
+@media (max-width: 360px) {
+  .listening-grid {
+    grid-template-columns: 0.85fr 1fr;
+  }
+  .presentation-media figcaption {
+    text-align: left;
+  }
+}

@@ -3,7 +3,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 const issues = [];
 for (const [name, field] of Object.entries(professional)) {
-  if (["cidade", "endereco"].includes(name) && field.valor === null) continue;
+  if (
+    ["cidade", "endereco", "trajetoria", "principios", "apresentacao"].includes(
+      name,
+    ) &&
+    field.valor === null
+  )
+    continue;
   if (field.status !== "confirmado" || !field.valor)
     issues.push(name + " — " + field.status);
 }
