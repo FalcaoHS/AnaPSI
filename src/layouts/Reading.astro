@@ -1,0 +1,18 @@
+---
+import Base from "./Base.astro";
+interface Props {
+  title: string;
+  description: string;
+  heading?: boolean;
+  label?: string;
+}
+const { title, description, heading = true, label } = Astro.props;
+---
+
+<Base title={title + " | Ana Paula Santos"} description={description}>
+  <article class="reading chapter wrap">
+    {label && <p class="folio small">{label}</p>}
+    {heading && <h1>{title}</h1>}
+    <slot />
+  </article>
+</Base>

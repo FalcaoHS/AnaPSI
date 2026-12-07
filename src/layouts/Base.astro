@@ -2,20 +2,42 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-const title = "Ana Paula Santos | Psicologia clínica";
-const description =
-  "Um espaço de escuta, respeito e cuidado com a sua história, no seu tempo.";
-const url = new URL("/", Astro.url);
+import { professional as p } from "../config/professional";
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Ana Paula Santos | Psicologia clínica",
+  description = "Um espaço de escuta, respeito e cuidado com a sua história, no seu tempo.",
+} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site || Astro.url);
+const prod = import.meta.env.SITE_RELEASE === "production";
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Ana Paula Santos",
+      url: new URL("/", url).href,
+    },
+    {
+      "@type": "Person",
+      name: p.nome.valor,
+      ...(p.titulo.status === "confirmado" ? { jobTitle: p.titulo.valor } : {}),
+    },
+  ],
+};
 ---
 
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex,nofollow" />
+    <meta name="robots" content={prod ? "index,follow" : "noindex,nofollow"} />
     <link rel="canonical" href={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -23,10 +45,11 @@ const url = new URL("/", Astro.url);
     <meta property="og:url" content={url} />
     <meta
       property="og:image"
-      content={new URL("/images/retrato-800.webp", url)}
+      content={new URL("/images/ana-cafe-509.webp", url)}
     />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
-  <body id="inicio">
+  <body>
     <a class="skip" href="#principal">
       Pular para o conteúdo
     </a>

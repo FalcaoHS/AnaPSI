@@ -9,763 +9,811 @@
 }
 body {
   margin: 0;
-  background: var(--linho);
-  color: var(--cafe);
-  font: 400 1.095rem/1.65 var(--sans);
+  background: #faf8f1 url(/images/papel.webp);
+  color: #29392f;
+  font:
+    17px/1.55 "DM Sans",
+    system-ui,
+    sans-serif;
 }
 a {
   color: inherit;
-  text-underline-offset: 0.3em;
+  text-underline-offset: 6px;
 }
-a:hover {
-  text-decoration: underline;
-}
-a:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--destaque);
-  outline-offset: 4px;
-}
-.closing a:focus-visible {
-  outline-color: white;
-}
-.skip {
-  position: absolute;
-  left: 1rem;
-  top: -8rem;
-  z-index: 5;
-  background: white;
-  padding: 1rem;
-}
-.skip:focus {
-  top: 0.5rem;
-}
-.wrap {
-  width: min(100% - clamp(48px, 9vw, 128px), 1280px);
-  margin-inline: auto;
-}
-header {
-  border-bottom: 1px solid var(--areia);
-}
-.mast,
-nav,
-.actions,
-.contacts {
-  display: flex;
-  align-items: center;
-}
-.brand small,
-.kicker {
-  font: 500 0.78rem/1.5 var(--sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-nav {
-  gap: clamp(16px, 3vw, 48px);
-}
-nav a,
-.under,
-.contacts a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 0.93rem;
-}
-nav a {
-  text-decoration: none;
-}
-.kicker {
-  color: var(--destaque);
-  margin: 0 0 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.kicker i {
-  width: 32px;
-  height: 1px;
-  background: currentColor;
+a:focus-visible {
+  outline: 3px solid #854b37;
+  outline-offset: 5px;
 }
 h1,
 h2,
-h3 {
-  font-family: var(--serif);
+p,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+.sign,
+.contact {
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 500;
-  color: var(--oliva);
-  margin: 0;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
 }
-h1 em {
-  color: var(--destaque);
+.small {
+  font:
+    500 13px/1.5 "DM Sans",
+    system-ui;
+  letter-spacing: 0.1em;
 }
-.lead {
-  max-width: 38ch;
-  margin: 26px 0 30px;
-  font-size: 1.16rem;
-}
-.actions,
-.contacts {
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.button {
-  background: var(--oliva);
-  color: white;
-  border-radius: 30px;
-  padding: 12px 25px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  font-size: 0.94rem;
-  text-decoration: none;
-}
-.pause,
-.journal {
-  background: #e6e9df;
-}
-.block {
-  padding-block: clamp(64px, 8vw, 116px);
-}
-h2 {
-  font-size: clamp(2.65rem, 4.1vw, 4rem);
-  line-height: 1.04;
-}
-h3 {
-  font-size: 2rem;
-  line-height: 1.12;
-}
-.spread,
-.editorial {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 9%;
-}
-.spread > div > p {
-  max-width: 56ch;
-}
-.sand {
-  background: #eae0d2;
-}
-.about-photo,
-.editorial > img {
-  width: 100%;
-  height: auto;
-  max-height: 600px;
-  object-fit: cover;
-}
-.about-photo {
-  border-radius: 45% 45% 2px 2px;
-}
-.steps {
-  list-style: none;
-  margin: 0;
-  padding-left: 32px;
-  border-left: 1px solid var(--terracota);
-}
-.steps li {
+.opening {
   position: relative;
-  margin-bottom: 32px;
+  isolation: isolate;
+  overflow: hidden;
 }
-.steps li:before {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: var(--destaque);
-  width: 8px;
-  height: 8px;
-  left: -36px;
-  top: 16px;
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes light {
+    to {
+      transform: translate(0.65%, 0.3%) rotate(0.45deg);
+    }
+  }
 }
-.steps li:last-child {
-  margin-bottom: 0;
+header,
+.scene,
+.second {
+  max-width: 1440px;
+  margin: auto;
 }
-.note,
-footer {
-  font-size: 0.9rem;
-}
-details {
-  border-top: 1px solid #b6b0a5;
-}
-details:last-of-type {
-  border-bottom: 1px solid #b6b0a5;
-}
-summary {
-  cursor: pointer;
+header {
+  padding: 25px 6.4% 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  min-height: 60px;
-  padding: 14px 0;
+  border-bottom: 1px solid #655c4c35;
+}
+.sign {
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.id {
+  font-size: 14px;
+  color: #44463c;
+}
+.nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.nav a {
+  font-size: 15px;
+  padding: 12px 0;
+}
+.scene {
+  position: relative;
+  height: 652px;
+  padding: 52px 7.8%;
+}
+.folio {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  color: #704b38;
+}
+.folio:before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: #886954;
+}
+.words {
+  position: relative;
+  z-index: 1;
+  width: 70%;
+  padding-top: 36px;
+}
+h1 {
+  font-size: clamp(60px, 6.85vw, 101px);
+  letter-spacing: -0.054em;
+  line-height: 0.99;
+}
+h1 em {
+  color: #85533e;
   font-weight: 500;
-  color: var(--oliva);
+}
+.lead {
+  margin: 26px 0 0 4px;
+  max-width: 390px;
+  color: #41463d;
+  font-size: 19px;
+}
+.portrait {
+  position: absolute;
+  right: 11%;
+  top: 33px;
+  width: 23%;
+  height: 550px;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  border: 1px solid #958475;
+  padding: 4px;
+  background: #fcfaf4;
+}
+.portrait figcaption {
+  margin-top: 8px;
+  font:
+    italic 21px "Cormorant Garamond",
+    Georgia;
+  text-align: right;
+  color: #5a534a;
+}
+.invitation {
+  margin: 27px 0 0 4px;
+}
+.contact {
+  font-size: 30px;
+  text-decoration-thickness: 1px;
+}
+.purpose {
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.bottom {
+  background: #e5e8dc url(/images/papel.webp);
+  background-blend-mode: multiply;
+  border-top: 1px solid #8b968650;
+}
+.second {
+  padding: 32px 6.4% 60px;
+}
+.second .folio {
+  color: #344737;
+}
+.spread {
+  position: relative;
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  column-gap: 7%;
+  align-items: center;
+}
+.room {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+}
+.essay h2 {
+  font-size: clamp(48px, 4.5vw, 76px);
+  line-height: 1.01;
+  letter-spacing: -0.05em;
+  max-width: 15ch;
+}
+.essay p {
+  margin-top: 19px;
+  max-width: 38ch;
+}
+.sprig {
+  width: 98px;
+  color: #687554;
+  display: block;
+  margin: 0 0 14px;
+}
+.sprig svg {
+  display: block;
+  width: 100%;
+}
+.note {
+  font:
+    italic 24px "Cormorant Garamond",
+    Georgia;
+  color: #78523d;
+  margin-top: 14px;
+}
+@media (max-width: 750px) {
+  body {
+    font-size: 16px;
+  }
+  header {
+    padding: 16px 21px 14px;
+    gap: 8px;
+  }
+  .sign {
+    font-size: 29px;
+  }
+  .id {
+    font-size: 12.5px;
+  }
+  .nav {
+    gap: 0;
+  }
+  .nav a {
+    font-size: 14px;
+  }
+  .nav a:first-child {
+    display: none;
+  }
+  .scene {
+    height: auto;
+    padding: 20px 22px 29px;
+    display: grid;
+    grid-template-columns: 1fr 43%;
+    column-gap: 15px;
+    align-items: end;
+  }
+  .folio,
+  .words {
+    grid-column: 1/-1;
+  }
+  .small {
+    font-size: 12px;
+  }
+  .words {
+    width: 100%;
+    padding-top: 16px;
+  }
+  h1 {
+    font-size: clamp(42px, 12vw, 71px);
+    line-height: 1.02;
+  }
+  .lead {
+    margin: 14px 0 16px;
+    font-size: 16px;
+    max-width: 34ch;
+  }
+  .portrait {
+    position: static;
+    width: 100%;
+    height: auto;
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .portrait img {
+    height: clamp(180px, 55vw, 265px);
+    object-position: center 18%;
+  }
+  .portrait figcaption {
+    font-size: 16px;
+    margin-top: 4px;
+  }
+  .invitation {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0 0 26px;
+  }
+  .contact {
+    font-size: 26px;
+  }
+  .purpose {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .second {
+    padding: 23px 22px 38px;
+  }
+  .spread {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .essay {
+    display: contents;
+  }
+  .essay h2 {
+    order: -2;
+    font-size: 43px;
+    max-width: 17ch;
+  }
+  .room {
+    height: 215px;
+    margin-top: 17px;
+  }
+  .sprig {
+    width: 51px;
+    align-self: flex-end;
+    margin: -38px 5px 0;
+    position: relative;
+    background: #e6e8dc;
+    padding: 3px;
+  }
+  .essay p {
+    margin-top: 14px;
+  }
+  .note {
+    font-size: 21px;
+  }
+}
+@media (max-width: 750px) {
+}
+:root {
+  --ink: #29392f;
+  --muted: #56594d;
+  --rule: #b9bbab;
+  --accent: #85533e;
+}
+html {
+  scroll-padding-top: 18px;
+}
+body {
+  overflow-wrap: break-word;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+summary,
+a {
+  touch-action: manipulation;
+}
+.skip {
+  position: absolute;
+  z-index: 5;
+  left: 12px;
+  top: -100px;
+  padding: 12px;
+  background: white;
+}
+.skip:focus {
+  top: 12px;
+}
+.identity {
+  display: grid;
+  text-decoration: none;
+}
+.nav a,
+footer nav a,
+.contacts a,
+.reading > a,
+.chapter > a,
+.contact,
+button,
+summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+header {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+.opening:before,
+.opening:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -4%;
+  background-position: right center;
+  background-size: 75% 118%;
+  background-repeat: no-repeat;
+}
+.opening:before {
+  background-image: url("/images/sombra-janela.webp");
+  opacity: 0.65;
+}
+.opening:after {
+  background-image: url("/images/sombra-folhas.webp");
+  background-size: 81% 120%;
+}
+.scene {
+  height: clamp(610px, 47vw, 680px);
+  padding-top: 45px;
+}
+.portrait {
+  right: 8%;
+  width: 27.6%;
+  height: 84%;
+  top: 4%;
+}
+.portrait img {
+  border: 0;
+  padding: 0;
+  object-position: center 21%;
+}
+.portrait figcaption {
+  padding-right: 10px;
+}
+.fio {
+  display: block;
+  color: #7a825f;
+  pointer-events: none;
+}
+.portrait .fio {
+  position: absolute;
+  bottom: -26px;
+  left: -53px;
+  width: 132px;
+  filter: drop-shadow(0 1px 0 #faf8f1);
+}
+.words {
+  width: 61%;
+}
+.wrap {
+  width: min(calc(100% - 12vw), 1220px);
+  margin: auto;
+}
+.chapter {
+  padding-block: clamp(60px, 7.5vw, 112px);
+}
+h2,
+h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: clamp(42px, 5.4vw, 81px);
+  line-height: 1.01;
+}
+h2 em {
+  color: var(--accent);
+}
+h3 {
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.07;
+  margin: 0;
+}
+.folio {
+  margin-bottom: 22px;
+}
+.scene .folio {
+  margin-bottom: 0;
+}
+.reflection {
+  padding: 34px 0 68px;
+  background: #e8ebdf url("/images/papel.webp");
+  background-blend-mode: multiply;
+}
+.reflection h2 {
+  max-width: 20ch;
+  margin: 14px 0 34px 12%;
+}
+.environment img {
+  display: block;
+  width: 100%;
+  height: clamp(270px, 32vw, 470px);
+  object-fit: cover;
+  object-position: center 65%;
+}
+.feelings {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 9%;
+  margin-top: 48px;
+}
+.feelings p,
+.chapter p:not(.folio),
+.reading p {
+  margin-block: 16px;
+  max-width: 66ch;
+}
+.feelings small,
+.review,
+.purpose,
+.credentials dt,
+.entry small {
+  color: var(--muted);
+}
+details {
+  border-top: 1px solid var(--rule);
+}
+details:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+summary {
+  width: 100%;
+  justify-content: space-between;
+  cursor: pointer;
+  gap: 20px;
+  padding: 12px 0;
+  font-weight: 500;
+}
+summary:after {
+  content: "+";
+  font: 24px Georgia;
+}
+details[open] > summary:after {
+  content: "−";
 }
 summary::-webkit-details-marker {
   display: none;
 }
-summary span:after {
-  content: "+";
-  font-size: 1.45rem;
-  font-weight: 400;
+.profile {
+  position: relative;
+  padding-left: 13%;
+  padding-right: 10%;
 }
-details[open] > summary span:after {
-  content: "−";
+.profile h2 {
+  max-width: 18ch;
 }
-details p {
-  margin: 0 0 20px;
+.profile .fio {
+  position: absolute;
+  left: 0;
+  top: 30%;
+  width: 12%;
 }
-.editorial {
-  margin-top: 36px;
+.credentials {
+  margin: 30px 0 16px;
 }
-.editorial > img {
-  height: 100%;
-  max-height: 620px;
+.credentials dt {
+  font-size: 0.84rem;
+  letter-spacing: 0.05em;
+  margin-top: 17px;
 }
-.editorial article {
-  border-top: 1px solid #b1b7a7;
-  padding: 22px 0 8px;
+.credentials dd {
+  margin: 4px 0;
+  font-size: 1.13rem;
 }
-.editorial .kicker {
-  margin-bottom: 8px;
+.pause {
+  position: relative;
+  text-align: center;
+  padding: 45px 24px 58px;
+  background: #e4d8c8 url("/images/papel.webp");
+  background-blend-mode: multiply;
 }
-.editorial article:first-child h3 {
-  font-size: 2.7rem;
-}
-.closing {
-  background: var(--oliva);
-  color: white;
-  padding: 72px 0;
-}
-.closing h2 {
-  color: var(--linho);
-}
-.closing p,
-footer p {
-  max-width: 65ch;
-}
-.closing .button {
-  background: var(--linho);
-  color: var(--oliva);
-}
-.contacts span {
-  font-size: 0.85rem;
-}
-footer {
-  padding-block: 40px;
-}
-img {
-  max-width: 100%;
-}
-@media (max-width: 700px) {
-  nav {
-    width: 100%;
-    justify-content: space-between;
-    gap: 5px;
-  }
-  nav a {
-    font-size: 0.88rem;
-  }
-  .spread,
-  .editorial {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .kicker {
-    margin-bottom: 14px;
-  }
-  .lead {
-    margin: 20px 0;
-    font-size: 1.06rem;
-  }
-  .actions {
-    gap: 16px;
-  }
-  .identity span {
-    display: block;
-  }
-  .about-photo {
-    max-height: 400px;
-  }
-  .editorial > img {
-    max-height: 300px;
-    object-position: center 62%;
-  }
-  .contacts {
-    gap: 18px;
-  }
-}
-@media (min-width: 701px) and (max-width: 900px) {
-  .actions {
-    gap: 10px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto !important;
-  }
-}
-
-header {
-  border-top: 5px solid var(--oliva);
-}
-.mast {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  padding-block: 24px 18px;
-  gap: 18px;
-}
-.brand {
-  display: flex;
-  flex-direction: column;
-  color: var(--oliva);
-  text-decoration: none;
-  width: fit-content;
-}
-.brand span {
-  font: 500 clamp(3rem, 6.8vw, 7rem)/0.88 var(--serif);
-  letter-spacing: -0.065em;
-}
-.brand small {
-  order: -1;
-  margin: 0 0 10px 4px;
-  font-size: 0.74rem;
-  letter-spacing: 0.22em;
-}
-nav {
-  gap: clamp(12px, 2vw, 36px);
-}
-.hero {
-  display: grid;
-  grid-template-columns: 54fr 46fr;
-  max-width: 1800px;
+.pause .fio {
+  width: 140px;
+  height: 70px;
   margin: auto;
 }
-.intro {
-  position: relative;
-  align-self: center;
-  padding: clamp(42px, 5vw, 90px) 4vw clamp(42px, 5vw, 90px)
-    max(4.5vw, calc((100vw - 1280px) / 2));
+.annotation {
+  font:
+    italic clamp(32px, 4.3vw, 62px)/1.15 "Cormorant Garamond",
+    Georgia,
+    serif;
 }
-h1 {
-  font-size: clamp(3.3rem, 6.9vw, 7.8rem);
-  line-height: 0.92;
-  letter-spacing: -0.06em;
-  text-wrap: initial;
-}
-h1 em {
-  display: inline-block;
-  font-size: 1.13em;
-}
-.thread {
-  width: clamp(108px, 12vw, 210px);
-  height: 34px;
-  display: block;
-  color: var(--destaque);
-  margin: 10px 0 0;
-}
-.lead {
-  max-width: 34ch;
-  margin: 12px 0 22px;
-}
-.actions .button {
-  background: var(--oliva);
-  color: white;
-  border-radius: 0;
+.pause details {
+  max-width: 480px;
+  margin: 18px auto 0;
   border: 0;
-  padding: 10px 18px;
-  font: 600 1.6rem/1 var(--serif);
 }
-.actions .under {
-  font-size: 0.91rem;
+.pause summary {
+  width: auto;
+  justify-content: center;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
-.portrait {
-  margin: 0;
-  position: relative;
-  min-height: clamp(500px, 44vw, 740px);
+.pause p {
+  margin-bottom: 12px;
 }
-.portrait img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 59%;
-  display: block;
-}
-.identity {
-  border-top: 1px solid var(--areia);
-  padding: 15px 0;
-  font-size: 0.86rem;
-}
-.pause {
-  position: relative;
-  background: var(--oliva);
-  color: var(--linho);
-  text-align: center;
-  padding: clamp(56px, 7vw, 106px) 24px;
-}
-.pause h2 {
+.pause button {
+  font: inherit;
   color: inherit;
-  font-style: italic;
-  font-size: clamp(2.8rem, 5.6vw, 6rem);
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
 }
-.ornament {
-  display: none;
+.process ol {
+  list-style: decimal-leading-zero;
+  max-width: 840px;
+  margin: 36px 0 24px auto;
 }
-.about-photo {
-  border-radius: 0;
-  object-position: 50% 35%;
+.process li {
+  border-top: 1px solid var(--rule);
+  padding: 23px 0 9px 15px;
+}
+.process li::marker {
+  font: italic 20px Georgia;
+  color: var(--accent);
 }
 .journal {
-  border-block: 1px solid var(--salvia);
-  background: var(--linho);
+  background: #e8eadf url("/images/papel.webp");
+  background-blend-mode: multiply;
 }
-.journal h2 {
-  font-size: clamp(3.6rem, 7.5vw, 7.5rem);
-  letter-spacing: -0.065em;
+.entry {
+  border-top: 1px solid var(--rule);
+  padding-block: 21px;
+  display: grid;
+  grid-template-columns: 1fr 2.3fr 2fr;
+  gap: 24px;
+  align-items: baseline;
 }
-.editorial article {
-  padding-block: 25px 14px;
+.entry a {
+  text-decoration-thickness: 1px;
 }
-.closing .button {
-  border-radius: 0;
+.entry h3 {
+  font-size: clamp(28px, 3vw, 45px);
 }
-@media (max-width: 900px) {
-  .intro {
-    padding-left: 5vw;
-    padding-right: 3vw;
-  }
-  .actions {
-    gap: 10px 18px;
-  }
-  .mast {
-    align-items: center;
-  }
-  .brand span {
-    font-size: clamp(2.8rem, 6vw, 4rem);
-  }
+.letter,
+.reading {
+  max-width: 820px;
 }
-@media (max-width: 700px) {
-  .mast {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    padding-block: 15px 0;
-  }
-  .brand span {
-    font-size: clamp(2.8rem, 11.5vw, 4.8rem);
-  }
-  .brand small {
-    margin: 0 0 7px 2px;
-  }
-  .hero {
-    grid-template-columns: 1fr;
-  }
-  .intro {
-    padding: 32px 24px 24px;
-  }
-  .hero h1 {
-    font-size: clamp(3rem, 11.8vw, 5rem);
-  }
-  .thread {
-    margin-top: 4px;
-    height: 20px;
-  }
-  .lead {
-    margin: 10px 0;
-  }
-  .portrait {
-    min-height: 0;
-    aspect-ratio: 1.45;
-  }
-  .portrait img {
-    object-position: center 61%;
-  }
-  .identity {
-    padding-block: 12px;
-  }
-  .actions .button {
-    font-size: 1.4rem;
-  }
-  .actions {
-    gap: 8px 16px;
-  }
+.letter h3 {
+  margin-top: 44px;
 }
-/* Opening landscape and reading sequence */
-header {
-  background: #24392e;
-  border-color: #24392e;
-  color: var(--linho);
+.letter details:first-of-type {
+  margin-top: 24px;
 }
-.mast {
-  padding-block: 20px;
+.reading h1 {
+  font-size: clamp(45px, 6.2vw, 88px);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+.reading h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  margin-top: 35px;
+}
+.reading .entry {
+  display: block;
+}
+.reading blockquote {
+  border-left: 2px solid var(--accent);
+  margin-inline: 0;
+  padding-left: 24px;
+  font:
+    italic 30px "Cormorant Garamond",
+    Georgia;
+}
+.contacts,
+footer nav {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
   align-items: center;
 }
-.brand,
-.brand span {
-  color: var(--linho);
+.contacts {
+  margin-block: 24px;
 }
-.brand span {
-  font-size: clamp(2rem, 3.1vw, 3.35rem);
+.contacts small {
+  width: 100%;
 }
-.brand small {
-  order: 1;
-  margin: 6px 0 0;
-  letter-spacing: 0.22em;
+footer {
+  background: #33463b;
+  color: #faf8ef;
+  padding: 44px 0;
 }
-header a:focus-visible,
-.hero a:focus-visible {
+footer .sign {
+  text-decoration: none;
+}
+footer p {
+  max-width: 76ch;
+  margin: 10px 0;
+  font-size: 0.92rem;
+}
+footer a:focus-visible {
   outline-color: white;
 }
-.hero {
-  max-width: none;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  align-items: center;
-  grid-template-columns: 53fr 47fr;
-  background: radial-gradient(
-    ellipse at 84% 63%,
-    #526148 0%,
-    #33483a 40%,
-    #24392e 78%
-  );
-  color: var(--linho);
-  padding-block: 12px 54px;
-}
-.intro {
-  z-index: 1;
-  padding-right: 0;
-}
-.hero h1 {
-  color: var(--linho);
-  font-size: clamp(3.3rem, 6.7vw, 7.9rem);
-  line-height: 0.98;
-}
-.hero h1 span,
-.hero h1 em {
-  display: block;
-}
-.hero h1 em {
-  color: #efbfa5;
-  font-size: 1.24em;
-  line-height: 1.03;
-}
-.hero .lead {
-  margin: 26px 0 24px;
-  max-width: 34ch;
-}
-.actions .button {
-  background: var(--oliva);
-  color: white;
-  border: 1px solid #b8c2ad;
-  border-radius: 30px;
-  font: 500 1rem var(--sans);
-  padding: 12px 21px;
-}
-.landscape {
-  position: relative;
-  aspect-ratio: 640/710;
-  width: min(84%, 590px);
-  justify-self: center;
-}
-.contours,
-.landscape .portrait {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.contours {
-  overflow: visible;
-  fill: none;
-  stroke: #c9ac85;
-  stroke-opacity: 0.48;
-  stroke-width: 1;
-}
-.landscape .portrait {
-  min-height: 0;
-  clip-path: shape(
-    from 50.8% 3.8%,
-    curve to 93.3% 42.3% with 75% -0.8% / 96.25% 15.9%,
-    curve to 54.7% 95.2% with 91.25% 60.6% / 81.9% 91.7%,
-    curve to 8.4% 56.6% with 29.4% 98.6% / 2.3% 81.3%,
-    curve to 50.8% 3.8% with 12.7% 39% / 15.2% 8.3%,
-    close
-  );
-}
-@supports not (clip-path: shape(from 0% 0%, close)) {
-  .landscape .portrait {
-    border-radius: 57% 43% 48% 52% / 60% 39% 61% 40%;
-    overflow: hidden;
-  }
-}
-.landscape img {
-  object-position: 50% 58%;
-}
-.identity {
-  padding-block: 16px;
-}
-.pause {
-  overflow: hidden;
-  background: var(--linho);
-  padding-block: clamp(76px, 11vw, 160px);
-  border-block: 1px solid var(--areia);
-}
-.pause h2 {
-  position: relative;
-  color: var(--oliva);
-  font-style: normal;
-  font-size: clamp(3rem, 6vw, 6.8rem);
-}
-.pause h2 em {
-  color: var(--destaque);
-}
-.pause .thread {
-  position: absolute;
-  width: 105%;
-  height: 100%;
-  inset: 0;
-  opacity: 0.37;
-  margin: 0;
-}
-.feelings summary {
-  font: 500 clamp(1.5rem, 2.2vw, 2.3rem)/1.15 var(--serif);
-  padding-block: 22px;
-}
-.feelings details[open] {
-  background: #eae5d8;
-  padding-inline: 16px;
-}
-.feelings details[open] p {
-  padding-bottom: 16px;
-}
-.journal .editorial {
-  display: block;
-}
-.journal .editorial > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4.4;
-  object-fit: cover;
-}
-.journal .editorial > div {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 4%;
-  margin-top: 26px;
-}
-.journal article h3 {
-  font-size: clamp(2rem, 3vw, 3rem);
-}
-@media (max-width: 700px) {
-  .mast {
-    padding-block: 12px 2px;
-    align-items: stretch;
-  }
-  .hero {
-    grid-template-columns: 1fr;
-    padding-block: 0 20px;
-  }
-  .intro {
-    padding: 22px 24px 8px;
-  }
-  .hero h1 {
-    font-size: clamp(2.95rem, 12vw, 5rem);
-  }
-  .hero .lead {
-    margin: 12px 0;
-  }
-  .landscape {
-    width: min(76%, 360px);
-    aspect-ratio: 1.34;
-  }
-  .hero .actions {
-    gap: 8px 12px;
-  }
-  .journal .editorial > div {
-    display: block;
-  }
-  .journal .editorial > img {
-    aspect-ratio: 2.3;
-  }
-  .pause h2 em {
-    display: block;
-  }
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero h1 > * {
-    animation: line-enter 0.7s cubic-bezier(0.18, 0.68, 0.25, 1) backwards;
+  .opening:after {
+    animation: folhas 28s ease-in-out alternate infinite;
   }
-  .hero h1 > :nth-child(2) {
-    animation-delay: 0.12s;
+  .opening:before {
+    animation: janela 38s ease-in-out alternate infinite;
   }
-  .hero h1 > :nth-child(3) {
-    animation-delay: 0.24s;
+  @keyframes folhas {
+    to {
+      transform: translate(6px, -3px) rotate(0.65deg);
+    }
   }
-  .landscape img {
-    animation: photo-enter 1.15s ease-out both;
-  }
-  .contours path {
-    stroke-dasharray: 2400;
-    animation: outline-enter 1.8s ease-out backwards;
-  }
-  summary span {
-    transition: transform 0.25s;
-  }
-  details[open] > summary span {
-    transform: rotate(180deg);
-  }
-  details[open] > p {
-    animation: line-enter 0.3s ease-out;
+  @keyframes janela {
+    to {
+      transform: translateX(3px);
+    }
   }
   @supports (animation-timeline: view()) {
-    .pause .thread path {
+    .fio path {
       stroke-dasharray: 1;
-      animation: thread-draw linear both;
+      animation: fio linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 65%;
+      animation-range: entry 0% cover 50%;
     }
-    .steps li {
-      animation: step-enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 95%;
+    @keyframes fio {
+      from {
+        stroke-dashoffset: 0.98;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
     }
   }
 }
-@keyframes line-enter {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
+@media (max-width: 750px) {
+  header {
+    flex-wrap: wrap;
   }
-}
-@keyframes photo-enter {
-  from {
-    transform: scale(1.06);
+  .nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
   }
-}
-@keyframes outline-enter {
-  from {
-    stroke-dashoffset: 2400;
+  .nav a:first-child {
+    display: inline-flex;
   }
-}
-@keyframes thread-draw {
-  from {
-    stroke-dashoffset: 1;
+  .nav a {
+    font-size: 14px;
+    padding: 0;
   }
-  to {
-    stroke-dashoffset: 0;
+  .scene {
+    height: auto;
+    padding-top: 18px;
+    grid-template-columns: 1fr 48%;
+    gap: 0 10px;
   }
-}
-@keyframes step-enter {
-  from {
-    transform: translateY(18px);
-    opacity: 0.7;
+  .words {
+    width: 100%;
   }
-  to {
-    transform: none;
-    opacity: 1;
+  .portrait {
+    height: auto;
+    width: 100%;
+  }
+  .portrait img {
+    height: clamp(200px, 60vw, 345px);
+  }
+  .portrait .fio {
+    width: 62px;
+    bottom: 0;
+    left: -24px;
+  }
+  .portrait figcaption {
+    font-size: 15px;
+  }
+  .opening:before,
+  .opening:after {
+    background-size: 120% 85%;
+    background-position: right bottom;
+  }
+  .wrap {
+    width: calc(100% - 44px);
+  }
+  .reflection {
+    padding-top: 24px;
+  }
+  .reflection h2 {
+    margin: 8px 0 22px;
+  }
+  .environment {
+    margin-right: -22px;
+  }
+  .environment img {
+    height: 230px;
+  }
+  .feelings {
+    display: block;
+    margin-top: 26px;
+  }
+  .feelings > div + div {
+    margin-top: 22px;
+  }
+  .profile {
+    padding-inline: 0;
+  }
+  .profile h2 {
+    max-width: 13ch;
+  }
+  .profile .fio {
+    top: 47%;
+    width: 26%;
+    left: auto;
+    right: 0;
+  }
+  .profile .credentials {
+    max-width: 70%;
+  }
+  .entry {
+    display: block;
+  }
+  .entry h3 {
+    margin-top: 8px;
+  }
+  .process ol {
+    padding-left: 32px;
+  }
+  .pause .annotation {
+    max-width: 17ch;
+    margin-inline: auto;
+  }
+  .folio {
+    margin-bottom: 16px;
   }
 }

@@ -1,45 +1,24 @@
 ---
 import { professional as p } from "../config/professional";
-const phone = p.whatsapp.valor;
 ---
 
-<section id="contato" class="closing">
+<footer>
   <div class="wrap">
-    <h2>Ainda tem dúvidas?</h2>
+    <a class="sign" href="/">
+      {p.nome.valor}
+    </a>
     <p>
-      Você pode entrar em contato para conhecer a proposta de atendimento e
-      verificar a disponibilidade.
+      {p.titulo.valor} · CRP {p.crp.valor}
     </p>
-    <div class="contacts">
-      <a class="button" href={"mailto:" + p.email.valor}>
-        E-mail
-      </a>
-      <a href={p.instagram.valor}>Instagram</a>
-      <a href={p.linkedin.valor}>LinkedIn</a>
-      {phone ? (
-        <a
-          href={
-            "https://wa.me/" +
-            phone.replace(/^\+/, "") +
-            "?text=" +
-            encodeURIComponent(p.mensagem.valor)
-          }
-        >
-          Chamar no WhatsApp
-        </a>
-      ) : (
-        <span>WhatsApp [DEMO: número a inserir]</span>
-      )}
-    </div>
+    <nav aria-label="Rodapé">
+      <a href="/primeira-sessao/">Primeira sessão</a>
+      <a href="/contato/">Contato</a>
+      <a href="/privacidade/">Privacidade</a>
+    </nav>
+    <p>
+      Este site oferece informações educativas e não substitui avaliação
+      profissional. Não é um canal de atendimento de emergência. Em emergência
+      médica, procure um serviço de urgência ou ligue 192.
+    </p>
   </div>
-</section>
-<footer class="wrap">
-  <strong>
-    {p.nome.valor} · {p.titulo.valor} · CRP {p.crp.valor}
-  </strong>
-  <p>
-    Este site oferece informações educativas e não substitui avaliação
-    profissional. Não é um canal de atendimento de emergência. Em emergência
-    médica, procure um serviço de urgência ou ligue 192.
-  </p>
 </footer>

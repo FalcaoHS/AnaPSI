@@ -1,0 +1,24 @@
+---
+import { professional as p } from "../config/professional";
+const phone = p.whatsapp.valor;
+---
+
+<div class="contacts">
+  <a href={"mailto:" + p.email.valor}>{p.email.valor}</a>
+  <a href={p.instagram.valor}>Instagram</a>
+  <a href={p.linkedin.valor}>LinkedIn</a>
+  {phone ? (
+    <a
+      href={
+        "https://wa.me/" +
+        phone.replace(/^\+/, "") +
+        "?text=" +
+        encodeURIComponent(p.mensagem.valor)
+      }
+    >
+      Chamar no WhatsApp
+    </a>
+  ) : (
+    <small>WhatsApp [DEMO: número a inserir]</small>
+  )}
+</div>

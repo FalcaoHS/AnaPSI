@@ -1,0 +1,23 @@
+---
+import Reading from "../../layouts/Reading.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { getCollection } from "astro:content";
+const articles = (await getCollection("reflexoes")).sort((a, b) =>
+  a.id.localeCompare(b.id),
+);
+---
+
+<Reading
+  title="Entre Pensamentos"
+  description="Reflexões sobre limites, mudanças e padrões familiares."
+  label="05 — Reflexões"
+>
+  <p>
+    Textos sobre sentimentos, relações e escolhas do dia a dia. Para ler com
+    calma e, quem sabe, se reconhecer em alguma parte.
+  </p>
+  <p class="review">Rascunhos em revisão · [DEMO]</p>
+  {articles.map(({ data }) => (
+    <ArticleCard {...data} tag={data.tags[0]} />
+  ))}
+</Reading>

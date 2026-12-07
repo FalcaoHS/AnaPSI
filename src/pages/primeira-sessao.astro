@@ -1,0 +1,28 @@
+---
+import Reading from "../layouts/Reading.astro";
+import FeelingDisclosure from "../components/FeelingDisclosure.astro";
+import { first, faq } from "../config/editorial";
+const parts = first
+  .split("FAQ:")[0]
+  .split("### ")
+  .slice(1)
+  .map((s) => s.trim().split("\n"));
+---
+
+<Reading
+  title="O primeiro encontro"
+  description="Como iniciar o contato, o que esperar da primeira sessão e quais combinados esclarecer."
+  label="06 — O primeiro passo"
+>
+  {parts.map(([title, ...body]) => (
+    <section>
+      <h2>{title}</h2>
+      <p>{body.join(" ")}</p>
+    </section>
+  ))}
+  <h2>Perguntas frequentes</h2>
+  {faq.map((item) => (
+    <FeelingDisclosure {...item} />
+  ))}
+  <a href="/contato/">Vamos conversar?</a>
+</Reading>

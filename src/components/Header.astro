@@ -1,23 +1,18 @@
 ---
 import { professional as p } from "../config/professional";
-const links = [
-  ["Sobre", "sobre"],
-  ["Psicoterapia", "psicoterapia"],
-  ["Reflexões", "reflexoes"],
-  ["Contato", "contato"],
-];
 ---
 
 <header>
-  <div class="wrap mast">
-    <a class="brand" href="#inicio">
-      <span>{p.nome.valor}</span>
-      <small>{p.titulo.valor}</small>
-    </a>
-    <nav aria-label="Principal">
-      {links.map(([label, id]) => (
-        <a href={"#" + id}>{label}</a>
-      ))}
-    </nav>
-  </div>
+  <a class="identity" href="/">
+    <span class="sign">{p.nome.valor}</span>
+    <span class="id">
+      {p.titulo.valor} · CRP {p.crp.valor}
+    </span>
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <a href="/sobre/">Sobre</a>
+    <a href="/psicoterapia/">Psicoterapia</a>
+    <a href="/reflexoes/">Reflexões</a>
+    <a href="/contato/">Contato</a>
+  </nav>
 </header>

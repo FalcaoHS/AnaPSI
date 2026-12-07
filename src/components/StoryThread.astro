@@ -1,8 +1,29 @@
-<svg class="thread" viewBox="0 0 700 180" fill="none" aria-hidden="true">
+---
+interface Props {
+  kind?: "ramo" | "escuta" | "vento";
+}
+const { kind = "ramo" } = Astro.props;
+const paths = {
+  ramo: "M2 132 Q65 134 106 100 Q143 72 165 33 Q175 14 192 5 Q188 29 165 33 Q152 48 145 61 Q159 44 181 46 Q173 62 145 61 Q130 80 120 88 Q122 64 112 48 Q104 69 120 88 Q105 101 92 109 Q104 91 129 97 Q116 111 92 109 Q64 126 41 130",
+  escuta:
+    "M0 125 C38 126 83 107 89 75 C93 51 86 30 106 17 C137 -2 166 19 161 46 Q157 60 150 69 Q146 75 153 80 Q162 85 152 89 L146 91 Q147 100 139 102 Q136 116 119 108 Q103 100 107 89 C112 76 123 77 123 65 C124 53 109 51 108 64 Q108 72 114 70 C120 67 120 86 114 98 Q101 120 90 132",
+  vento:
+    "M2 91 C48 96 76 62 103 54 C134 44 147 66 133 76 C117 89 102 78 117 61 C142 32 173 48 198 38",
+};
+---
+
+<svg
+  class={"fio fio-" + kind}
+  viewBox="0 0 200 140"
+  fill="none"
+  aria-hidden="true"
+>
   <path
-    d="M-12 163C108 152 184 102 235 76C303 40 321 62 290 92C262 119 242 94 286 69C400 3 531 133 713 15"
-    stroke="currentColor"
+    d={paths[kind]}
     pathLength="1"
-    stroke-width="2"
+    stroke="currentColor"
+    stroke-width="1.45"
+    stroke-linecap="round"
+    stroke-linejoin="round"
   />
 </svg>

@@ -3,12 +3,15 @@ interface Props {
   title: string;
   description: string;
   tag: string;
+  slug: string;
 }
-const { title, description, tag } = Astro.props;
+const { title, description, tag, slug } = Astro.props;
 ---
 
-<article>
-  <small class="kicker">{tag}</small>
-  <h3>{title}</h3>
+<article class="entry">
+  <small>{tag}</small>
+  <h3>
+    <a href={"/reflexoes/" + slug + "/"}>{title}</a>
+  </h3>
   <p>{description}</p>
 </article>

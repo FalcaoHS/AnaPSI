@@ -1,0 +1,29 @@
+---
+import StoryThread from "./StoryThread.astro";
+---
+
+<aside class="pause">
+  <StoryThread kind="vento" />
+  <p class="annotation">Cada história merece ser ouvida.</p>
+  <details>
+    <summary>Fazer uma pausa para respirar</summary>
+    <p>
+      Se quiser, repare em uma respiração, no seu ritmo. Você pode seguir a
+      leitura quando quiser. Se sentir desconforto, encerre a pausa.
+    </p>
+    <button type="button">Encerrar a pausa</button>
+  </details>
+</aside>
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>(".pause button")
+    .forEach((button) =>
+      button.addEventListener("click", () => {
+        const item = button.closest("details");
+        if (item) {
+          item.open = false;
+          item.querySelector("summary")?.focus();
+        }
+      }),
+    );
+</script>

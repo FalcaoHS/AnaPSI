@@ -1,0 +1,20 @@
+---
+import Reading from "../layouts/Reading.astro";
+import { psychotherapy, processSteps } from "../config/editorial";
+---
+
+<Reading
+  title="Um espaço de escuta e reflexão"
+  description="O que é psicoterapia e como acontecem os primeiros encontros."
+  label="04 — A psicoterapia"
+>
+  <h2>O que é psicoterapia</h2>
+  <p>{psychotherapy}</p>
+  {processSteps.map(([title, body]) => (
+    <section>
+      <h2>{title}</h2>
+      <p>{body}</p>
+    </section>
+  ))}
+  <a href="/contato/">Quero saber mais sobre o atendimento</a>
+</Reading>

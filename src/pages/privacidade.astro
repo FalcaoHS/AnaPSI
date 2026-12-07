@@ -1,0 +1,15 @@
+---
+import Reading from "../layouts/Reading.astro";
+import { privacy } from "../config/editorial";
+---
+
+<Reading
+  title="Privacidade"
+  description="Dados técnicos, contato externo e canal para solicitações sobre privacidade."
+>
+  <p class="review">Texto em revisão · [DEMO]</p>
+  <p>Esta página explica quais dados este site trata.</p>
+  {privacy.map((line) => (
+    <p>{line}</p>
+  ))}
+</Reading>

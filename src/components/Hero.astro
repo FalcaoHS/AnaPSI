@@ -1,53 +1,41 @@
 ---
-import { professional as p } from "../config/professional";
+import StoryThread from "./StoryThread.astro";
 ---
 
-<section class="hero">
-  <div class="intro">
-    <h1>
-      <span>Existe um espaço</span> <span>para tudo o que</span>{" "}
-      <em>você sente.</em>
-    </h1>
-    <p class="lead">
-      Um espaço de escuta, respeito e cuidado com a sua história, no seu tempo.
-    </p>
-    <div class="actions">
-      <a class="button" href="#contato">
-        Vamos conversar?
-      </a>
-      <a class="under" href="#psicoterapia">
-        Conheça a psicoterapia.
-      </a>
+<section class="opening">
+  <div class="scene">
+    <p class="folio small">01 — O encontro</p>
+    <div class="words">
+      <h1>
+        Existe um espaço
+        <br /> para tudo o que
+        <br /> <em>você sente.</em>
+      </h1>
+      <p class="lead">
+        Um espaço de escuta, respeito e cuidado com a sua história, no seu
+        tempo.
+      </p>
     </div>
-  </div>
-  <div class="landscape">
-    <svg
-      class="contours"
-      viewBox="0 0 640 710"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      {Array.from({ length: 11 }, (_, i) => (
-        <path
-          d="M325 27 C480 -6 616 113 597 300 C584 430 524 651 350 676 C188 700 15 577 54 402 C81 277 97 59 325 27Z"
-          transform={`translate(320 355) scale(${1 + i * 0.06} ${1 + i * 0.05}) rotate(${i * 1.35}) translate(-320 -355)`}
-        />
-      ))}
-    </svg>
     <figure class="portrait">
       <img
-        src="/images/outono-800.webp"
-        srcset="/images/outono-480.webp 480w, /images/outono-800.webp 800w, /images/outono-1200.webp 1200w"
-        sizes="(max-width: 700px) 100vw, 46vw"
-        width="800"
-        height="1422"
+        src="/images/ana-cafe-509.webp"
+        srcset="/images/ana-cafe-300.webp 300w, /images/ana-cafe-509.webp 509w"
+        sizes="(max-width:750px) 47vw, 28vw"
+        width="509"
+        height="1060"
         fetchpriority="high"
-        alt="Ana Paula caminhando de costas por uma alameda coberta de folhas de outono."
+        alt="Ana Paula sorri para a câmera à mesa de um café."
       />
+      <StoryThread />
+      <figcaption>Ana Paula Santos</figcaption>
     </figure>
+    <div class="invitation">
+      <a class="contact" href="/contato/">
+        Vamos conversar?
+      </a>
+      <span class="purpose">
+        Informações sobre atendimento e disponibilidade.
+      </span>
+    </div>
   </div>
 </section>
-<div class="identity wrap">
-  {p.nome.valor} · {p.titulo.valor} · CRP {p.crp.valor}{" "}
-  <span> · {p.modalidades.valor}</span>
-</div>
