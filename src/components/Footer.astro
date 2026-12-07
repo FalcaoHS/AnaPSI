@@ -15,11 +15,21 @@ import { professional as p } from "../config/professional";
       />
     </a>
     <p>CRP {p.crp.valor}</p>
-    <nav aria-label="Rodapé">
-      <a href="/primeira-sessao/">Primeira sessão</a>
-      <a href="/contato/">Contato</a>
-      <a href="/privacidade/">Privacidade</a>
-    </nav>
+    <div class="footer-links">
+      <nav aria-label="Rodapé">
+        <a href="/primeira-sessao/">Primeira sessão</a>
+        <a href="/contato/">Contato</a>
+        <a href="/privacidade/">Privacidade</a>
+      </nav>
+      <nav aria-label="Redes sociais">
+        <a href={p.instagram.valor} rel="me">
+          Instagram
+        </a>
+        <a href={p.linkedin.valor} rel="me">
+          LinkedIn
+        </a>
+      </nav>
+    </div>
     <p>
       Este site oferece informações educativas e não substitui avaliação
       profissional. Não é um canal de atendimento de emergência. Em emergência
@@ -29,6 +39,17 @@ import { professional as p } from "../config/professional";
 </footer>
 
 <style>
+  .footer-links {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    border-bottom: 1px solid #f5f0e733;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+
   .footer-brand {
     display: block;
     width: min(270px, 100%);
