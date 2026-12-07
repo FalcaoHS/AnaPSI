@@ -31,9 +31,9 @@ export const professional = {
   ),
   cidade: campo(null, "pendente"),
   endereco: campo(null, "demo"),
-  whatsapp: campo<string | null>(null, "demo"),
+  whatsapp: campo<string | null>("+5521992841630", "confirmado"),
   mensagem: campo(
-    "Olá! Gostaria de informações sobre atendimento e disponibilidade.",
+    "Oi, Ana Paula! Tudo bem? Gostaria de saber como funciona o atendimento e quais horários estão disponíveis.",
     "confirmado",
   ),
   email: campo("anapaulasantospsi8@gmail.com", "pendente"),

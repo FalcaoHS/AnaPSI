@@ -4,10 +4,7 @@ const phone = p.whatsapp.valor;
 ---
 
 <div class="contacts">
-  <a href={"mailto:" + p.email.valor}>{p.email.valor}</a>
-  <a href={p.instagram.valor}>Instagram</a>
-  <a href={p.linkedin.valor}>LinkedIn</a>
-  {phone ? (
+  {phone && (
     <a
       href={
         "https://wa.me/" +
@@ -16,9 +13,11 @@ const phone = p.whatsapp.valor;
         encodeURIComponent(p.mensagem.valor)
       }
     >
-      Chamar no WhatsApp
+      Conversar pelo WhatsApp ·{" "}
+      {phone.replace(/^\+55(\d{2})(\d{5})(\d{4})$/, "+55 ($1) $2-$3")}
     </a>
-  ) : (
-    <small>WhatsApp [DEMO: número a inserir]</small>
   )}
+  <a href={"mailto:" + p.email.valor}>{p.email.valor}</a>
+  <a href={p.instagram.valor}>Instagram</a>
+  <a href={p.linkedin.valor}>LinkedIn</a>
 </div>

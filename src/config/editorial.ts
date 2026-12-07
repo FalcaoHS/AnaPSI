@@ -2,6 +2,16 @@ import copy from "../../conteudo/01-copy.md?raw";
 import pages from "../../conteudo/02-paginas.md?raw";
 export function section(text: string, heading: string) {
   return text
+    .replace(
+      "Cada sessão dura cerca de 50 minutos.",
+      "Você pode confirmar a duração da sessão no primeiro contato.",
+    )
+    .replace(
+      "Peço que você avise com pelo menos 24 horas de antecedência, para que o horário possa ser oferecido a outra pessoa.",
+      "Entre em contato para conversar sobre o reagendamento.",
+    )
+    .replace(" (cerca de 50 minutos)", "")
+    .replaceAll(/\[DEMO(?:[^\]]*)\] */g, "")
     .replaceAll("\r", "")
     .split("## " + heading + "\n")[1]
     .split("\n## ")[0]

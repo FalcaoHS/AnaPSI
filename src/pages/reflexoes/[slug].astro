@@ -17,11 +17,7 @@ const { Content } = await render(entry);
   heading={false}
   label="Entre Pensamentos"
 >
-  {!entry.data.approved && (
-    <p class="review">
-      Rascunho para demonstração · Aguarda revisão profissional.
-    </p>
-  )}
+  {!entry.data.approved && <p class="review">Texto em revisão profissional.</p>}
   <Content />
   <a href="/reflexoes/">Todas as reflexões</a>
 </Reading>
