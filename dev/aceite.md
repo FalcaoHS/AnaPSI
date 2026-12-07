@@ -1,0 +1,15 @@
+# Critérios de aceite e QA
+- [ ] Sem aparência SaaS: composição editorial, hierarquia, fotos reais autorizadas ou ambientais aprovadas, nenhum painel público.
+- [ ] 320/390/768/1024/1440px sem overflow; menu e CTAs acessíveis.
+- [ ] Navegação completa por teclado, foco visível, skip link, landmarks, H1 único, alt adequado; disclosures com aria-expanded; contraste AA testado.
+- [ ] Reduced motion respeitado; não há autoplay, scroll hijacking ou conteúdo dependente de animação.
+- [ ] Nome completo, CRP e todos os dados profissionais confirmados; nenhum placeholder em produção; nenhum depoimento ou promessa clínica.
+- [ ] Conteúdo revisado pela profissional; artigos rascunho não publicados.
+- [ ] Contato funciona em desktop/mobile; mensagem neutra; sem formulário de saúde.
+- [ ] Sem analytics invasivo, cookies não essenciais ou trackers; conferir rede no DevTools.
+- [ ] Privacidade descreve fluxo real; avaliar LGPD e orientações CFP/CRP vigentes com responsável.
+- [ ] Lighthouse mobile meta >=90 em performance, acessibilidade e SEO no ambiente de teste; registrar condições e resultados; verificar manualmente além da nota.
+- [ ] Metas CWV: LCP <=2.5s, CLS <=0.1, INP <=200ms quando houver dados reais; laboratório não equivale a campo.
+- [ ] Build, lint e testes de navegação em CI; links internos, sitemap, canonical e 404 corretos.
+- [ ] Preview noindex, produção indexável após autorização; HTTPS, CSP, sem segredos no bundle.
+- [ ] Entregar acesso de domínio/hospedagem ao titular, manual de publicação, inventário de licenças e rollback.
