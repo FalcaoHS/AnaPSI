@@ -1,16 +1,13 @@
 ---
-import StoryThread from "./StoryThread.astro";
 import { professional as p } from "../config/professional";
 ---
 
 <section class="hero">
   <div class="intro">
     <h1>
-      Existe um espaço
-      <br /> para tudo o que
-      <br /> <em>você sente.</em>
+      <span>Existe um espaço</span> <span>para tudo o que</span>{" "}
+      <em>você sente.</em>
     </h1>
-    <StoryThread />
     <p class="lead">
       Um espaço de escuta, respeito e cuidado com a sua história, no seu tempo.
     </p>
@@ -23,17 +20,32 @@ import { professional as p } from "../config/professional";
       </a>
     </div>
   </div>
-  <figure class="portrait">
-    <img
-      src="/images/outono-800.webp"
-      srcset="/images/outono-480.webp 480w, /images/outono-800.webp 800w, /images/outono-1200.webp 1200w"
-      sizes="(max-width: 700px) 100vw, 46vw"
-      width="800"
-      height="1422"
-      fetchpriority="high"
-      alt="Ana Paula caminhando de costas por uma alameda coberta de folhas de outono."
-    />
-  </figure>
+  <div class="landscape">
+    <svg
+      class="contours"
+      viewBox="0 0 640 710"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      {Array.from({ length: 11 }, (_, i) => (
+        <path
+          d="M325 27 C480 -6 616 113 597 300 C584 430 524 651 350 676 C188 700 15 577 54 402 C81 277 97 59 325 27Z"
+          transform={`translate(320 355) scale(${1 + i * 0.06} ${1 + i * 0.05}) rotate(${i * 1.35}) translate(-320 -355)`}
+        />
+      ))}
+    </svg>
+    <figure class="portrait">
+      <img
+        src="/images/outono-800.webp"
+        srcset="/images/outono-480.webp 480w, /images/outono-800.webp 800w, /images/outono-1200.webp 1200w"
+        sizes="(max-width: 700px) 100vw, 46vw"
+        width="800"
+        height="1422"
+        fetchpriority="high"
+        alt="Ana Paula caminhando de costas por uma alameda coberta de folhas de outono."
+      />
+    </figure>
+  </div>
 </section>
 <div class="identity wrap">
   {p.nome.valor} · {p.titulo.valor} · CRP {p.crp.valor}{" "}

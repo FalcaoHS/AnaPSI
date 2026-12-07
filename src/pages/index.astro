@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import StoryThread from "../components/StoryThread.astro";
 import Hero from "../components/Hero.astro";
 import FeelingDisclosure from "../components/FeelingDisclosure.astro";
 import ArticleCard from "../components/ArticleCard.astro";
@@ -46,12 +47,12 @@ const articles = (await getCollection("reflexoes")).sort((a, b) =>
 <Base>
   <Hero />
   <section class="pause">
-    <div aria-hidden="true" class="ornament">
-      ✳
-    </div>
-    <h2>Cada história merece ser ouvida.</h2>
+    <StoryThread />
+    <h2>
+      Cada história <em>merece ser ouvida.</em>
+    </h2>
   </section>
-  <section class="wrap spread block">
+  <section class="wrap spread block feelings">
     <div>
       <p class="kicker">Uma reflexão pessoal</p>
       <h2>Como você tem se sentido ultimamente?</h2>
@@ -114,13 +115,13 @@ const articles = (await getCollection("reflexoes")).sort((a, b) =>
       <h2>Entre Pensamentos</h2>
       <div class="editorial">
         <img
-          src="/images/outono-480.webp"
-          srcset="/images/outono-480.webp 480w, /images/outono-800.webp 800w"
+          src="/images/horizonte-480.webp"
+          srcset="/images/horizonte-480.webp 480w, /images/horizonte-800.webp 800w"
           sizes="(max-width:700px) 88vw, 35vw"
           loading="lazy"
           width="480"
-          height="853"
-          alt="Ana Paula caminhando de costas por um caminho coberto de folhas de outono."
+          height="158"
+          alt="Luz do pôr do sol refletida no mar, com uma silhueta sentada diante da paisagem."
         />
         <div>
           {articles.map(({ data }) => (
