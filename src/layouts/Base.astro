@@ -12,6 +12,9 @@ const {
   description = "Um espaço de escuta, respeito e cuidado com a sua história, no seu tempo.",
 } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site || Astro.url);
+const baseUrl = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + "/";
 const prod = import.meta.env.MODE === "release";
 const graph = {
   "@context": "https://schema.org",
@@ -19,7 +22,7 @@ const graph = {
     {
       "@type": "WebSite",
       name: "Ana Paula Santos",
-      url: new URL("/", url).href,
+      url: new URL(baseUrl, Astro.site || Astro.url).href,
     },
     {
       "@type": "Person",
@@ -45,7 +48,7 @@ const graph = {
     <meta property="og:url" content={url} />
     <meta
       property="og:image"
-      content={new URL("/images/ana-cafe-509.webp", url)}
+      content={new URL(baseUrl + "images/ana-cafe-509.webp", Astro.site || url)}
     />
     <script
       is:inline

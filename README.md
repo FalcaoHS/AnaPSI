@@ -14,6 +14,8 @@ Use `npm run lint` e `npm run check`. Com a prévia estática em execução e o 
 
 Os textos do kit ficam em conteudo/. A coleção usada pelo site fica em src/content/reflexoes/. Ao revisar um artigo, mantenha ambos alinhados, confirme autoria e referências, e registre revisão e status. Registre dados e aprovações em src/config/professional.ts. O domínio deve ser uma URL HTTPS completa. As seções profissionais condicionais exibem os valores de formação, abordagem e áreas quando confirmados. Substitua referências internas por redação profissional revisada antes de confirmar esses campos.
 
+A prévia publicada fica em https://falcaohs.github.io/AnaPSI/. A branch gh-pages recebe a saída de `build:preview`, com `SITE` e `BASE_PATH` apontando para esse endereço. Os rascunhos continuam com noindex e o build de produção segue bloqueado até `npm run validate-production` passar.
+
 A prévia inclui rascunhos com noindex. Para preparar produção, revise fotos, dados, conteúdo, privacidade e consentimentos com a profissional. Execute `npm run validate-production` e `npm run build`. O segundo comando verifica também o HTML final contra marcas de demonstração. Somente após autorização, o titular poderá publicar a saída dist/ em um host estático com HTTPS, resposta 404 apropriada e suporte às regras de dist/_headers ou equivalentes. Refaça o checklist no domínio final. Para reverter, restaure a versão estática anteriormente aprovada no histórico da hospedagem e reproduza-a a partir do commit correspondente.
 
 ## Ativos e licenças
