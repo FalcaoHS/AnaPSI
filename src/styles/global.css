@@ -750,3 +750,18 @@ summary:focus-visible {
   border-bottom: 1px solid currentColor;
   margin-left: 10px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pause details[open] .fio {
+    animation: brisa 11s ease-in-out alternate infinite;
+    transform-origin: 30% 60%;
+  }
+  @keyframes brisa {
+    from {
+      transform: rotate(-2deg) translateX(-3px);
+    }
+    to {
+      transform: rotate(2deg) translateX(4px);
+    }
+  }
+}
