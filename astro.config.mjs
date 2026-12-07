@@ -6,6 +6,7 @@ const site =
 const base = process.env.BASE_PATH || "/";
 export default defineConfig({
   integrations: [mdx()],
+  build: { inlineStylesheets: "never" },
   output: "static",
   devToolbar: { enabled: false },
   site,
