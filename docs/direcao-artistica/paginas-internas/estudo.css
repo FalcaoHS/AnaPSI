@@ -253,8 +253,8 @@ summary { cursor: pointer; min-height: 52px; display: flex; align-items: center;
 details p { max-width: 62ch; padding: 0 0 16px 8px; }
 .close-door { position: relative; min-height: 70vh; color: #f7f3ea; display: grid; align-items: end; }
 .close-door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.close-door div { position: relative; padding: 10vh 8vw; max-width: 18ch; }
-.close-door h2 { font-size: clamp(52px, 6vw, 88px); }
+.close-door div { position: relative; padding: 10vh 8vw; }
+.close-door h2 { font-size: clamp(52px, 6vw, 88px); max-width: 11ch; }
 
 /* Revista */
 .mast { text-align: center; padding: 54px 20px 28px; }
@@ -310,10 +310,14 @@ details p { max-width: 62ch; padding: 0 0 16px 8px; }
 .cover .title {
   position: static;
   color: var(--verde);
-  max-width: 16ch;
+  width: min(980px, calc(100% - 12vw));
   padding: 36px 8vw 0;
 }
-.cover h1 { font-size: clamp(48px, 5.4vw, 84px); }
+.cover h1 {
+  font-size: clamp(48px, 5.4vw, 84px);
+  max-width: 22ch;
+  line-height: 0.92;
+}
 .meta {
   width: min(760px, calc(100% - 48px));
   margin: 28px auto 0;
@@ -463,7 +467,7 @@ details p { max-width: 62ch; padding: 0 0 16px 8px; }
 
   .cover img { height: 46vh; }
   .cover .title { padding: 22px 22px 0; max-width: none; }
-  .cover h1 { font-size: 42px; }
+  .cover h1 { font-size: 36px; max-width: 100%; }
   .meta { flex-direction: column; gap: 4px; }
   .questions { padding: 32px 22px; }
   .questions li { font-size: 26px; }
