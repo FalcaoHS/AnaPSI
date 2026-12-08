@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "npm run validate-production && astro build --mode release && node scripts/validate-production.mjs --output && node scripts/security-headers.mjs",
-    "build:preview": "astro build && node scripts/security-headers.mjs",
+    "build:preview": "astro build --mode editorial-preview && node scripts/security-headers.mjs",
     "preview": "astro preview",
     "validate-production": "node scripts/validate-production.mjs",
     "test": "node scripts/review-home.mjs && node scripts/review-routes.mjs",

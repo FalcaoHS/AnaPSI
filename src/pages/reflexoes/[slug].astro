@@ -1,4 +1,5 @@
 ---
+import { editorialPreview } from "../../config/preview";
 import Base from "../../layouts/Base.astro";
 import StoryThread from "../../components/StoryThread.astro";
 import { render } from "astro:content";
@@ -50,9 +51,6 @@ const url = new URL(Astro.url.pathname, Astro.site || Astro.url);
         <p class="byline">
           {d.author} · {readingMinutes(entry)} min de leitura
         </p>
-        {(!d.approved || d.demo || !d.reviewedAt) && (
-          <small>Rascunho em revisão profissional</small>
-        )}
         <div class="share">
           <a
             href={
@@ -78,7 +76,7 @@ const url = new URL(Astro.url.pathname, Astro.site || Astro.url);
         <Content />
       </div>
       <div class="author-sign">
-        {(import.meta.env.DEV || p.fotos.status === "confirmado") && (
+        {(editorialPreview || p.fotos.status === "confirmado") && (
           <img
             src={base + "/images/ana-03-240.webp"}
             alt=""

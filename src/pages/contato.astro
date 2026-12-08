@@ -1,4 +1,5 @@
 ---
+import { editorialPreview } from "../config/preview";
 import Base from "../layouts/Base.astro";
 import StoryThread from "../components/StoryThread.astro";
 import { approved, professional as p } from "../config/professional";
@@ -59,7 +60,7 @@ const channels = [
         )}
         <p class="aside">No seu tempo, sem precisar explicar tudo agora.</p>
       </div>
-      {(import.meta.env.DEV || approved(p.fotos)) && (
+      {(editorialPreview || approved(p.fotos)) && (
         <figure class="contact-portrait">
           <img
             src={images + "ana-03-800.webp"}

@@ -15,9 +15,6 @@ const lead = articles.find((a) => a.id === "mudar-de-rota") ?? articles[0];
         <h2>
           Entre <em>Pensamentos</em>
         </h2>
-        {articles.some((a) => !a.data.approved) && (
-          <small>Textos em revisão profissional</small>
-        )}
       </div>
       {lead && (
         <article class="cover-story">

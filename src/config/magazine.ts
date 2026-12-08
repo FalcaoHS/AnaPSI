@@ -1,10 +1,11 @@
+import { editorialPreview } from "./preview";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export function magazineArticles() {
   return getCollection(
     "reflexoes",
     ({ data }) =>
-      import.meta.env.DEV ||
+      editorialPreview ||
       (data.approved &&
         !data.demo &&
         data.reviewedAt !== null &&
