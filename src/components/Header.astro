@@ -1,5 +1,5 @@
 ---
-import { professional as p } from "../config/professional";
+import { approved, professional as p } from "../config/professional";
 ---
 
 <header>
@@ -8,9 +8,9 @@ import { professional as p } from "../config/professional";
       src="/images/marca-horizontal.svg"
       width="938"
       height="164"
-      alt={p.nome.valor + " · " + p.titulo.valor}
+      alt="Ana Paula"
     />
-    <span class="id">CRP {p.crp.valor}</span>
+    {approved(p.crp) && <span class="id">CRP {p.crp.valor}</span>}
   </a>
   <nav class="nav" aria-label="Principal">
     <a href="/sobre/">Sobre</a>

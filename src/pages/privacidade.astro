@@ -1,15 +1,21 @@
 ---
 import Reading from "../layouts/Reading.astro";
-import { privacy } from "../config/editorial";
 ---
 
 <Reading
   title="Privacidade"
   description="Dados técnicos, contato externo e canal para solicitações sobre privacidade."
 >
-  <p class="review">Texto em revisão</p>
-  <p>Esta página explica quais dados este site trata.</p>
-  {privacy.map((line) => (
-    <p>{line}</p>
-  ))}
+  <p class="privacy-info">
+    O site não possui formulário de atendimento. Ao seguir o link para o
+    WhatsApp, você passa a utilizar esse serviço.
+  </p>
+  <a href="/contato/">Canais de contato</a>
 </Reading>
+
+<style>
+  :global(main .reading:has(.privacy-info)) {
+    width: var(--reading-width);
+    padding-block: 32px 54px;
+  }
+</style>

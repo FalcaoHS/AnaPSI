@@ -1,0 +1,22 @@
+import { getCollection, type CollectionEntry } from "astro:content";
+
+export function magazineArticles() {
+  return getCollection(
+    "reflexoes",
+    ({ data }) =>
+      import.meta.env.DEV ||
+      (data.approved &&
+        !data.demo &&
+        data.reviewedAt !== null &&
+        data.publishedAt !== null &&
+        data.publishedAt <= new Date()),
+  );
+}
+
+export function readingMinutes(entry: CollectionEntry<"reflexoes">) {
+  const words = (entry.body || entry.data.description)
+    .replace(/\{\/\*[\s\S]*?\*\/\}|^import .*|<[^>]+>/gm, "")
+    .trim()
+    .split(/\s+/);
+  return Math.max(1, Math.ceil(words.length / 200));
+}

@@ -1,0 +1,70 @@
+---
+import { approved, professional as p } from "../config/professional";
+const sections = [
+  ["Biografia", p.bio],
+  ["Trajetória", p.trajetoria],
+  ["Graduação", p.graduacao],
+  ["Formação", p.formacao],
+  ["Formação complementar", p.complementar],
+  ["Especializações", p.especializacoes],
+  ["Abordagem terapêutica", p.abordagem],
+  ["Experiência profissional", p.experiencia],
+  ["Eventos", p.eventos],
+] as const;
+const video = approved(p.apresentacao);
+const photos = approved(p.galeria)?.filter(
+  (photo) => photo.arquivo && photo.legenda && photo.alt,
+);
+---
+
+{sections.map(
+  ([title, field]) =>
+    approved(field)?.trim() && (
+      <section class="profile-story">
+        <h2>{title}</h2>
+        <p>{field.valor}</p>
+      </section>
+    ),
+)}
+{photos?.length ? (
+  <section class="profile-story">
+    <h2>Encontros profissionais</h2>
+    {photos.map((photo) => (
+      <figure>
+        <img src={photo.arquivo} alt={photo.alt} loading="lazy" />
+        <figcaption>{photo.legenda}</figcaption>
+      </figure>
+    ))}
+  </section>
+) : null}
+{video?.arquivo && video.legendas && video.transcricao && (
+  <section class="profile-story">
+    <h2>Uma apresentação</h2>
+    <video controls preload="metadata">
+      <source src={video.arquivo} />
+      <track
+        kind="captions"
+        src={video.legendas}
+        srclang="pt-BR"
+        label="Português"
+        default
+      />
+    </video>
+    <a href={video.transcricao}>Ler a transcrição</a>
+  </section>
+)}
+<style>
+  .profile-story {
+    width: min(88%, 720px);
+    margin: 48px auto;
+  }
+  .profile-story h2 {
+    font-size: 38px;
+  }
+  .profile-story img,
+  .profile-story video {
+    display: block;
+    max-width: 100%;
+    margin-block: 16px;
+  }
+</style>

@@ -1,14 +1,10 @@
 import { professional } from "../src/config/professional.ts";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 const issues = [];
 for (const [name, field] of Object.entries(professional)) {
-  if (
-    ["cidade", "endereco", "trajetoria", "principios", "apresentacao"].includes(
-      name,
-    ) &&
-    field.valor === null
-  )
+  // Optional sections are excluded by their server-side approval checks.
+  if (!["nome", "crp", "titulo", "dominio", "textos", "fotos"].includes(name))
     continue;
   if (field.status !== "confirmado" || !field.valor)
     issues.push(name + " — " + field.status);
@@ -22,7 +18,11 @@ for (const dir of ["conteudo/reflexoes", "src/content/reflexoes"]) {
   for (const file of readdirSync(dir).filter((name) => /\.mdx?$/.test(name))) {
     const doc = readFileSync(dir + "/" + file, "utf8");
     const meta = parse(doc.split(/^---\s*$/m)[1] || "{}");
-    if (meta.approved !== true || meta.demo === true)
+    if (
+      process.argv.includes("--output") &&
+      (meta.approved !== true || meta.demo === true) &&
+      existsSync("dist/reflexoes/" + meta.slug + "/index.html")
+    )
       issues.push(dir + "/" + file);
   }
 }

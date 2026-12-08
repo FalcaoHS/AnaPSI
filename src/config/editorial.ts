@@ -2,19 +2,12 @@ import copy from "../../conteudo/01-copy.md?raw";
 import pages from "../../conteudo/02-paginas.md?raw";
 export function section(text: string, heading: string) {
   return text
-    .replace(
-      "Cada sessão dura cerca de 50 minutos.",
-      "Você pode confirmar a duração da sessão no primeiro contato.",
-    )
-    .replace(
-      "Peço que você avise com pelo menos 24 horas de antecedência, para que o horário possa ser oferecido a outra pessoa.",
-      "Entre em contato para conversar sobre o reagendamento.",
-    )
-    .replace(" (cerca de 50 minutos)", "")
-    .replaceAll(/\[DEMO(?:[^\]]*)\] */g, "")
     .replaceAll("\r", "")
     .split("## " + heading + "\n")[1]
     .split("\n## ")[0]
+    .split("\n")
+    .filter((line) => !line.includes("[DEMO") && !line.includes("(pendente)"))
+    .join("\n")
     .trim();
 }
 export const feelings = section(copy, "Identificação")
@@ -26,7 +19,14 @@ export const feelings = section(copy, "Identificação")
   });
 export const processSteps = section(copy, "Processo")
   .split("\n")
-  .map((l) => l.split(": "));
+  .map((l) =>
+    l
+      .replace(
+        "você me chama pelo WhatsApp, e-mail ou Instagram",
+        "o contato pode ser feito pelo WhatsApp",
+      )
+      .split(": "),
+  );
 export const first = section(pages, "Primeira sessão");
 export const encounter = first
   .split("### No primeiro encontro\n")[1]
@@ -45,7 +45,3 @@ export const faq = first
 export const psychotherapy = section(pages, "Psicoterapia")
   .split("### O que é psicoterapia\n")[1]
   .split("\n\n")[0];
-export const privacy = section(pages, "Privacidade")
-  .split("Esta página explica quais dados este site trata.")[1]
-  .trim()
-  .split("\n");

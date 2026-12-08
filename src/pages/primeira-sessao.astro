@@ -1,28 +1,146 @@
 ---
-import Reading from "../layouts/Reading.astro";
+import Base from "../layouts/Base.astro";
 import FeelingDisclosure from "../components/FeelingDisclosure.astro";
 import { first, faq } from "../config/editorial";
 const parts = first
   .split("FAQ:")[0]
   .split("### ")
   .slice(1)
-  .map((s) => s.trim().split("\n"));
+  .map((s) =>
+    s.trim().replace("WhatsApp, e-mail ou Instagram", "WhatsApp").split("\n"),
+  )
+  .filter(([, ...body]) => body.join("").trim());
+const names: Record<string, string> = {
+  "Antes do encontro": "Antes",
+  "No primeiro encontro": "O encontro",
+  Depois: "Depois",
+};
 ---
 
-<Reading
-  title="O primeiro encontro"
-  description="Como iniciar o contato, o que esperar da primeira sessão e quais combinados esclarecer."
-  label="06 — O primeiro passo"
+<Base
+  title="A primeira sessão | Ana Paula"
+  description="Conheça as etapas da primeira sessão de psicoterapia."
 >
-  {parts.map(([title, ...body]) => (
-    <section>
-      <h2>{title}</h2>
-      <p>{body.join(" ")}</p>
-    </section>
-  ))}
-  <h2>Perguntas frequentes</h2>
-  {faq.map((item) => (
-    <FeelingDisclosure {...item} />
-  ))}
-  <a href="/contato/">Vamos conversar?</a>
-</Reading>
+  <article class="meeting">
+    <div class="journey-title">
+      <h1>
+        A primeira <em>sessão.</em>
+      </h1>
+      <p>Do primeiro contato ao que vem depois, cada etapa tem seu tempo.</p>
+      <nav aria-label="Etapas do primeiro encontro">
+        {parts.map(([title], i) => (
+          <a href={"#etapa-" + (i + 1)}>{names[title] || title}</a>
+        ))}
+      </nav>
+    </div>
+    {parts.map(([title, ...body], i) => (
+      <section class="step" id={"etapa-" + (i + 1)}>
+        {i === 0 && (
+          <img
+            src="/images/porta-640.webp"
+            alt="Porta aberta para uma sala iluminada."
+          />
+        )}
+        <div>
+          <h2>{names[title] || title}</h2>
+          <p>{body.join(" ")}</p>
+        </div>
+      </section>
+    ))}
+    <div class="questions">
+      <h2>Perguntas frequentes</h2>
+      {faq.map((item) => (
+        <FeelingDisclosure {...item} />
+      ))}
+      <a href="/contato/">Vamos conversar?</a>
+    </div>
+  </article>
+</Base>
+<style>
+  .meeting {
+    width: var(--editorial-width);
+    margin: auto;
+    padding-block: 36px 60px;
+  }
+  .journey-title {
+    text-align: center;
+    margin: 0 auto 28px;
+  }
+  .meeting h1 {
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  .journey-title p {
+    max-width: 40ch;
+    margin: 10px auto;
+  }
+  .journey-title nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .journey-title a,
+  .questions a {
+    display: inline-block;
+    padding: 12px 5px;
+  }
+  .journey-title a + a:before {
+    content: "—";
+    display: inline-block;
+    margin-right: 10px;
+    color: #887c69;
+  }
+  .step,
+  .questions {
+    width: min(100%, 810px);
+    margin: auto;
+  }
+  .step {
+    border-top: 1px solid #c2c2b0;
+    padding: 26px 0;
+  }
+  .step:first-of-type {
+    display: grid;
+    grid-template-columns: minmax(120px, 38%) 1fr;
+    align-items: center;
+    gap: 6%;
+  }
+  .step img {
+    width: 100%;
+    aspect-ratio: 1.7;
+    object-fit: cover;
+  }
+  .step:nth-of-type(2) {
+    background: #e3e7dc;
+    padding: 28px 5%;
+  }
+  .step:last-of-type {
+    padding-left: 12%;
+  }
+  .meeting h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .questions {
+    margin-top: 36px;
+  }
+  .questions a {
+    margin-top: 18px;
+  }
+  @media (max-width: 600px) {
+    .step:first-of-type {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .step img {
+      max-width: 280px;
+      order: 2;
+    }
+    .step:last-of-type {
+      padding-left: 0;
+    }
+  }
+</style>

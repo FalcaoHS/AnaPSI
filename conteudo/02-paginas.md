@@ -23,7 +23,7 @@ No meu trabalho, recebo adultos e jovens [DEMO] com questões como ansiedade, au
 Meu trabalho tem base clínica e coloca a escuta no centro. A frase "a escuta do psicólogo é algo muito particular", de um dos meus posts, resume bem isso. Escutar é prestar atenção no que é dito e também no que fica nas entrelinhas. A partir daí, construímos juntos um caminho que respeita o seu tempo.
 
 Atendimento
-Presencial, em consultório, e online, após o expediente (confirmado pelo Hudson).
+Presencial, em consultório, e online (confirmado pelo Hudson).
 
 CTA: Vamos conversar?
 
@@ -52,7 +52,7 @@ Ver a lista de áreas em `conteudo/01-copy.md`. Resumo: ansiedade, autoconhecime
 Cada pessoa chega de um jeito. Por isso, o processo é construído junto. Nos primeiros encontros, conversamos sobre o que te trouxe e o que você espera da terapia. Depois, seguimos no seu ritmo, olhando para o que faz sentido em cada momento.
 
 ### Onde acontece
-Em consultório ou online, após o expediente (confirmado pelo Hudson). No online, a sessão acontece por chamada de vídeo [DEMO: plataforma a confirmar], num lugar reservado e com boa conexão.
+Em consultório ou online (confirmado pelo Hudson). No online, a sessão acontece por chamada de vídeo [DEMO: plataforma a confirmar], num lugar reservado e com boa conexão.
 
 CTA: Quero saber mais sobre o atendimento
 
@@ -62,7 +62,7 @@ Primeira sessão: H1 O primeiro encontro; explicar contato, combinados, privacid
 H1: O primeiro encontro
 
 ### Antes do encontro
-Você entra em contato por WhatsApp, e-mail ou Instagram. Conversamos sobre a disponibilidade e escolhemos o formato: consultório ou online, após o expediente.
+Você entra em contato por WhatsApp, e-mail ou Instagram. Conversamos sobre a disponibilidade e escolhemos o formato: consultório ou online.
 
 ### No primeiro encontro
 A gente se conhece. Você pode contar o que te trouxe, o que tem sentido e o que espera da terapia. Eu explico como trabalho e tiro as suas dúvidas. Não existe pergunta boba, e não é preciso chegar com tudo organizado.
@@ -95,7 +95,7 @@ Artigos completos (rascunhos [DEMO]): `conteudo/reflexoes/`.
 Contato: canais confirmados; sem formulário clínico. Endereço somente com autorização, link externo para mapa se houver atendimento presencial. Não solicitar sintomas.
 
 H1: Vamos conversar?
-Texto [DEMO]: Se você quer saber mais sobre o atendimento, tirar uma dúvida ou verificar horários, pode me chamar por um dos canais abaixo. Atendo em consultório e também online, após o expediente.
+Texto [DEMO]: Se você quer saber mais sobre o atendimento, tirar uma dúvida ou verificar horários, pode me chamar por um dos canais abaixo. Atendo em consultório e também online.
 
 Canais:
 - WhatsApp: [DEMO: número a inserir]. Botão "Chamar no WhatsApp" com a mensagem: Olá! Gostaria de informações sobre atendimento e disponibilidade.
@@ -104,7 +104,7 @@ Canais:
 - LinkedIn: https://linkedin.com/in/ana-paula-santos-529758374 (pendente)
 
 Presencial: consultório (confirmado pelo Hudson). Endereço informado no agendamento [DEMO]. Sem link de mapa até o endereço ser autorizado.
-Online: após o expediente (confirmado pelo Hudson).
+Modalidades: presencial ou online (confirmado pelo Hudson).
 
 ## Privacidade
 Privacidade: identificar responsável, finalidades, dados técnicos realmente tratados, fornecedores, retenção, direitos e canal; não publicar declaração genérica falsa.

@@ -1,20 +1,95 @@
 ---
-import Reading from "../layouts/Reading.astro";
+import Base from "../layouts/Base.astro";
+import StoryThread from "../components/StoryThread.astro";
 import { psychotherapy, processSteps } from "../config/editorial";
 ---
 
-<Reading
-  title="Um espaço de escuta e reflexão"
+<Base
+  title="Psicoterapia | Ana Paula"
   description="O que é psicoterapia e como acontecem os primeiros encontros."
-  label="04 — A psicoterapia"
 >
-  <h2>O que é psicoterapia</h2>
-  <p>{psychotherapy}</p>
-  {processSteps.map(([title, body]) => (
-    <section>
-      <h2>{title}</h2>
-      <p>{body}</p>
-    </section>
-  ))}
-  <a href="/contato/">Quero saber mais sobre o atendimento</a>
-</Reading>
+  <article class="lesson">
+    <div class="lesson-intro">
+      <p class="folio small">Psicoterapia</p>
+      <h1>
+        Um espaço de escuta
+        <br /> e <em>reflexão.</em>
+      </h1>
+      <div class="definition">
+        <StoryThread kind="escuta" />
+        <div>
+          <h2>O que é psicoterapia?</h2>
+          <p>{psychotherapy}</p>
+          <a href="/contato/">Conheça o atendimento ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-notes">
+      {processSteps.map(([title, body]) => (
+        <section>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+    </div>
+  </article>
+</Base>
+<style>
+  .lesson {
+    width: var(--editorial-width);
+    margin: auto;
+    padding-block: clamp(30px, 4vw, 60px);
+  }
+  .lesson h1 {
+    font-size: clamp(48px, 6.2vw, 88px);
+    line-height: 0.97;
+    letter-spacing: -0.04em;
+    margin: 16px 0 28px;
+  }
+  .definition {
+    display: grid;
+    grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr);
+    gap: 5%;
+    align-items: center;
+    border-block: 1px solid #c4c5b3;
+    padding: 24px 0;
+  }
+  .definition :global(svg) {
+    width: min(100%, 220px);
+    margin: auto;
+  }
+  .definition p {
+    max-width: 62ch;
+  }
+  .definition a {
+    display: inline-block;
+    padding-block: 12px;
+  }
+  .lesson h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .lesson-notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 7%;
+    padding-top: 36px;
+  }
+  .lesson-notes p,
+  .definition p {
+    line-height: 1.7;
+  }
+  @media (max-width: 650px) {
+    .definition {
+      grid-template-columns: 1fr;
+    }
+    .definition :global(svg) {
+      width: 75px;
+      margin: 0;
+    }
+    .lesson-notes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

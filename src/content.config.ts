@@ -15,6 +15,7 @@ const reflexoes = defineCollection({
     tags: z.array(z.string()),
     image: z.string().nullable(),
     alt: z.string().nullable(),
+    questions: z.array(z.string()).optional(),
     references: z.array(z.string()),
   }),
 });

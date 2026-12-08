@@ -1,16 +1,296 @@
 ---
-import Reading from "../layouts/Reading.astro";
-import Credentials from "../components/Credentials.astro";
+import Base from "../layouts/Base.astro";
+import StoryThread from "../components/StoryThread.astro";
+import ProfessionalStory from "../components/ProfessionalStory.astro";
+import { professional as p, approved } from "../config/professional";
+import { magazineArticles } from "../config/magazine";
+const articles = (await magazineArticles()).filter(
+  ({ data }) =>
+    data.approved &&
+    !data.demo &&
+    data.reviewedAt &&
+    data.publishedAt &&
+    data.publishedAt <= new Date(),
+);
+const identification = [
+  approved(p.nome),
+  approved(p.titulo),
+  approved(p.crp) && "CRP " + p.crp.valor,
+]
+  .filter(Boolean)
+  .join(" · ");
 ---
 
-<Reading
-  title="Conheça Ana Paula"
-  description="Identificação profissional de Ana Paula Santos e modalidades de atendimento."
-  label="03 — Quem vai ouvir você"
+<Base
+  title="Prazer, sou Ana Paula. | Sobre"
+  description="Conheça Ana Paula e as modalidades de atendimento em psicoterapia."
 >
-  <p class="annotation">
-    Antes de qualquer técnica, existe um encontro humano.
-  </p>
-  <Credentials />
-  <a href="/contato/">Vamos conversar?</a>
-</Reading>
+  <div class="about">
+    <section class="frame meet">
+      <div>
+        <p class="rubric">Sobre a profissional</p>
+        <h1>
+          Prazer, sou
+          <br />
+          <em>Ana Paula.</em>
+        </h1>
+        {identification && <p>{identification}</p>}
+        {approved(p.modalidades) && (
+          <p class="intro-copy">Presencial ou Online.</p>
+        )}
+        <a class="under" href="/psicoterapia/">
+          Conheça a psicoterapia <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <figure>
+        <img
+          src="/images/ana-02-800.webp"
+          srcset="/images/ana-02-480.webp 480w, /images/ana-02-800.webp 800w, /images/ana-02-1122.webp 1122w"
+          sizes="(max-width:700px) 80vw, 370px"
+          alt="Ana Paula em pé, com as mãos nos bolsos."
+          fetchpriority="high"
+        />
+      </figure>
+    </section>
+    <section class="human">
+      <div class="frame human-grid">
+        <StoryThread kind="escuta" />
+        <div>
+          <h2>
+            Antes de qualquer técnica,
+            <br /> existe um <em>encontro humano.</em>
+          </h2>
+          {approved(p.encontro) && <p>{p.encontro.valor}</p>}
+        </div>
+      </div>
+    </section>
+    <ProfessionalStory />
+    <section class="frame knowledge">
+      <img
+        src="/images/ambiente-800.webp"
+        alt="Livro aberto em uma poltrona junto à janela."
+        loading="lazy"
+      />
+      <div>
+        <p class="rubric">Entre Pensamentos</p>
+        <h2>
+          Conhecimento
+          <br />e <em>cuidado.</em>
+        </h2>
+        <p>
+          Entre Pensamentos é a revista educativa do site. Seu tema é a vida
+          cotidiana, das relações às escolhas que fazemos ao longo do caminho.
+        </p>
+        {articles.length > 0 && (
+          <ul>
+            {articles.map(({ data }) => (
+              <li>
+                <a href={"/reflexoes/" + data.slug + "/"}>{data.title}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+    {approved(p.modalidades) && (
+      <section class="formats">
+        <div class="frame">
+          <h2>Modalidades de atendimento</h2>
+          <div class="format-pair">
+            {[
+              ["consultorio-ilustrativo", "Presencial"],
+              ["mesa-800", "Online"],
+            ].map(([photo, title]) => (
+              <figure>
+                <img src={"/images/" + photo + ".webp"} alt="" loading="lazy" />
+                <figcaption>
+                  <h3>{title}</h3>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+    <section class="farewell">
+      <StoryThread kind="vento" />
+      <h2>
+        O primeiro passo pode ser <em>uma conversa.</em>
+      </h2>
+      <a href="/contato/">Vamos conversar?</a>
+    </section>
+  </div>
+</Base>
+<style>
+  .frame {
+    width: var(--editorial-width);
+    margin-inline: auto;
+  }
+  .meet,
+  .knowledge,
+  .human-grid {
+    display: grid;
+    align-items: center;
+    gap: clamp(32px, 7vw, 100px);
+  }
+  .meet {
+    grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+    padding: 36px 0 44px;
+  }
+  .meet figure {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    justify-self: center;
+    aspect-ratio: 4/5;
+  }
+  .meet img,
+  .knowledge img,
+  .format-pair img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .meet img {
+    border-radius: 2px;
+  }
+  .rubric {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font: 500 12px/1.5 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #7e513e;
+  }
+  .rubric:before {
+    content: "";
+    width: 32px;
+    border-top: 1px solid;
+  }
+  h1 {
+    font-size: clamp(52px, 5.5vw, 80px);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    margin: 20px 0;
+  }
+  .meet em,
+  .knowledge em {
+    color: #905941;
+  }
+  .intro-copy {
+    font-size: 20px;
+    max-width: 30ch;
+  }
+  .under {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    margin-top: 16px;
+  }
+  h2 {
+    font-size: clamp(36px, 3.7vw, 55px);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .human {
+    background: #314639;
+    color: #fbf5e8;
+  }
+  .human-grid {
+    grid-template-columns: 1fr 3fr;
+    padding: 52px 0;
+  }
+  .human :global(svg) {
+    width: min(100%, 150px);
+    justify-self: end;
+    color: #ccbd98;
+  }
+  .knowledge {
+    grid-template-columns: 1fr 1fr;
+    padding-block: 76px;
+  }
+  .knowledge img {
+    aspect-ratio: 1.45;
+    height: auto;
+  }
+  .knowledge h2 {
+    margin: 14px 0;
+  }
+  .knowledge p {
+    max-width: 42ch;
+  }
+  .formats {
+    padding: 50px 0;
+    background: #e4e7dd;
+  }
+  .format-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin: 28px 0 12px;
+  }
+  .format-pair img {
+    height: auto;
+    aspect-ratio: 2.6;
+  }
+  .format-pair h3 {
+    margin: 12px 0 0;
+    font: 500 32px/1.15 var(--serif);
+  }
+  .farewell {
+    text-align: center;
+    padding: 40px 6% 58px;
+  }
+  .farewell :global(svg) {
+    width: 98px;
+    height: 58px;
+    margin: auto;
+  }
+  .farewell a {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 11px 26px;
+    background: #324a3b;
+    color: #fffaf0;
+    border-radius: 3px;
+    font: 500 24px/1.15 var(--serif);
+    text-decoration: none;
+  }
+  @media (max-width: 700px) {
+    .meet,
+    .knowledge,
+    .format-pair {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .meet figure {
+      grid-column: auto;
+      grid-row: auto;
+      width: min(78vw, 320px);
+    }
+    .knowledge {
+      padding-block: 42px;
+    }
+    .knowledge img {
+      order: 2;
+    }
+    .human-grid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-block: 32px;
+    }
+    .human :global(svg) {
+      width: 74px;
+      justify-self: start;
+    }
+    .formats {
+      padding: 36px 0;
+    }
+  }
+  .human em {
+    color: #e9d2ae;
+  }
+</style>

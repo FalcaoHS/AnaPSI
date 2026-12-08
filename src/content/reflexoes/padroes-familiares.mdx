@@ -8,14 +8,15 @@ reviewedAt: null
 approved: false
 demo: true
 tags: ["padrões familiares", "autonomia", "relacionamentos"]
-image: null
-alt: null
+image: "/images/mesa-800.webp"
+alt: "Detalhe de uma mesa de trabalho."
+questions: ["Que frases da minha família eu ainda repito para mim mesmo?", "Em quais situações eu ajo no automático?", "O que eu gostaria de fazer diferente do que aprendi em casa?", "O que da minha história eu quero levar comigo?"]
 references: []
 ---
 
 {/* [DEMO] Rascunho para demonstração, escrito a partir de temas dos posts públicos do Instagram. Precisa de revisão e aprovação da Ana Paula antes de publicar. Referências ainda não verificadas. */}
 
-# Não estamos condenados a repetir nossa história
+import ReflectionQuestions from "../../components/ReflectionQuestions.astro";
 
 > Isso não significa que estamos condenados a repetir nossa história.
 
@@ -60,18 +61,12 @@ Nesses momentos, é importante lembrar que mudar não exige convencer todo mundo
 
 ## Perguntas para refletir
 
-- Que frases da minha família eu ainda repito para mim mesmo?
-- Em quais situações eu ajo no automático?
-- O que eu gostaria de fazer diferente do que aprendi em casa?
-- O que da minha história eu quero levar comigo?
+<ReflectionQuestions questions={frontmatter.questions} />
 
 ## Um espaço para olhar para a sua história
 
 Na psicoterapia, é possível olhar para esses padrões com calma, entender de onde vêm e pensar em outras formas de se relacionar consigo e com os outros. Sem pressa e sem julgamento.
 
 Se você se reconhece nesse tema, o primeiro contato é uma oportunidade para conhecer a proposta de atendimento. O atendimento é online e presencial.
-
-**Ana Paula Santos**
-Psicóloga clínica, CRP 05/79600
 
 *Este texto é educativo e não substitui acompanhamento profissional.*

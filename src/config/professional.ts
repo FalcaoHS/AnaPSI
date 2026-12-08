@@ -2,15 +2,28 @@ type Status = "confirmado" | "pendente" | "demo";
 function campo<T>(valor: T, status: Status) {
   return { valor, status };
 }
+export function approved<T>(field: { valor: T; status: Status }): T | null {
+  return field.status === "confirmado" ? field.valor : null;
+}
 export const professional = {
   nome: campo("Ana Paula Santos", "pendente"),
   crp: campo("05/79600", "pendente"),
   titulo: campo("Psicóloga clínica", "pendente"),
-  modalidades: campo(
-    "Atendimento online e presencial",
-    "confirmado",
+  modalidades: campo("Atendimento online e presencial", "confirmado"),
+  bio: campo<string | null>(null, "pendente"),
+  graduacao: campo<string | null>(null, "pendente"),
+  complementar: campo<string | null>(null, "pendente"),
+  especializacoes: campo<string | null>(null, "pendente"),
+  experiencia: campo<string | null>(null, "pendente"),
+  eventos: campo<string | null>(null, "pendente"),
+  galeria: campo<{ arquivo: string; legenda: string; alt: string }[] | null>(
+    null,
+    "pendente",
   ),
-  bio: campo("conteudo/01-copy.md#sobre", "demo"),
+  encontro: campo(
+    "Escutar uma história exige respeito por sua singularidade. A ética orienta o cuidado com o que cada pessoa escolhe compartilhar.",
+    "demo",
+  ),
   trajetoria: campo<string | null>(null, "pendente"),
   principios: campo<string | null>(null, "pendente"),
   apresentacao: campo<{
@@ -23,7 +36,7 @@ export const professional = {
     "demo",
   ),
   abordagem: campo("Clínica, centrada na escuta", "demo"),
-  areas: campo("conteudo/01-copy.md#áreas-de-atendimento-demo", "demo"),
+  areas: campo<string | null>(null, "pendente"),
   publico: campo("Adultos e jovens; orientação a famílias", "demo"),
   horarios: campo(
     "Consultório em horário comercial; online à noite e sábados pela manhã",

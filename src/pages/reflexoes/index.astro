@@ -1,38 +1,148 @@
 ---
-import Reading from "../../layouts/Reading.astro";
-import ArticleCard from "../../components/ArticleCard.astro";
-import { getCollection } from "astro:content";
-const articles = (await getCollection("reflexoes")).sort((a, b) =>
+import Base from "../../layouts/Base.astro";
+import { readingMinutes } from "../../config/magazine";
+import { magazineArticles } from "../../config/magazine";
+const articles = (await magazineArticles()).sort((a, b) =>
   a.id.localeCompare(b.id),
 );
 ---
 
-<Reading
-  title="Entre Pensamentos"
-  description="Reflexões sobre limites, mudanças e padrões familiares."
-  label="05 — Reflexões"
+<Base
+  title="Entre Pensamentos | Revista"
+  description="Reflexões sobre sentimentos, relações e escolhas cotidianas."
 >
-  <p>
-    Textos sobre sentimentos, relações e escolhas do dia a dia. Para ler com
-    calma e, quem sabe, se reconhecer em alguma parte.
-  </p>
-  <p class="review">Textos em revisão profissional</p>
-  <div class="topic-filter" hidden>
-    <label for="tema">Ler por tema</label>{" "}
-    <select id="tema">
-      <option value="">Todos os temas</option>
-      {[...new Set(articles.flatMap((a) => a.data.tags))].sort().map((tag) => (
-        <option>{tag}</option>
-      ))}
-    </select>
-  </div>
-  {articles.map(({ data }) => (
-    <div data-temas={JSON.stringify(data.tags)}>
-      <ArticleCard {...data} tag={data.tags[0]} />
+  <section class="issue">
+    <div class="mast">
+      <p>Revista de psicologia</p>
+      <h1>
+        Entre <em>Pensamentos</em>
+      </h1>
     </div>
-  ))}
-</Reading>
-
+    <p class="standfirst">
+      Leituras sobre sentimentos, relações e escolhas do cotidiano.
+    </p>
+    {articles.length > 0 && (
+      <div class="topic-filter" hidden>
+        <label for="tema">Ler por tema</label>{" "}
+        <select id="tema">
+          <option value="">Todos os temas</option>
+          {[...new Set(articles.flatMap((a) => a.data.tags))]
+            .sort()
+            .map((tag) => (
+              <option>{tag}</option>
+            ))}
+        </select>
+      </div>
+    )}
+    <div class="stories">
+      {articles.map((entry) => (
+        <article data-temas={JSON.stringify(entry.data.tags)}>
+          <a href={"/reflexoes/" + entry.data.slug + "/"}>
+            {entry.data.image && (
+              <img src={entry.data.image} alt={entry.data.alt || ""} />
+            )}
+            <div>
+              <small>{entry.data.tags[0]}</small>
+              <h2>{entry.data.title}</h2>
+              <p>{entry.data.description}</p>
+              <span>{readingMinutes(entry)} min de leitura →</span>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+    {!articles.length && (
+      <a class="back" href="/">
+        Voltar ao início →
+      </a>
+    )}
+  </section>
+</Base>
+<style>
+  .issue {
+    width: var(--editorial-width);
+    margin: auto;
+    padding-block: 32px 54px;
+  }
+  .mast {
+    border-block: 1px solid #978e7b;
+    text-align: center;
+    padding: 14px 0;
+  }
+  .mast p,
+  .stories small {
+    font: 500 12px/1.4 var(--sans);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #78513c;
+  }
+  .mast h1 {
+    font-size: clamp(43px, 8.4vw, 120px);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+  .standfirst {
+    text-align: center;
+    margin: 14px auto 24px;
+  }
+  .stories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .stories article:first-child {
+    grid-column: 1/-1;
+  }
+  .stories a {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    align-items: center;
+    gap: 5%;
+    text-decoration: none;
+    border-top: 1px solid #bcb9a9;
+    padding-top: 16px;
+  }
+  .stories article:first-child a {
+    grid-template-columns: 42% 1fr;
+  }
+  .stories img {
+    width: 100%;
+    aspect-ratio: 1.65;
+    object-fit: cover;
+  }
+  .stories h2 {
+    font-size: clamp(26px, 3.1vw, 46px);
+    line-height: 1.05;
+    margin: 0.2em 0;
+  }
+  .stories span,
+  .back {
+    display: inline-block;
+    padding: 10px 0;
+    text-decoration: underline;
+  }
+  .issue select {
+    padding: 8px;
+    font: inherit;
+  }
+  .topic-filter {
+    margin-bottom: 14px;
+  }
+  @media (max-width: 650px) {
+    .stories {
+      grid-template-columns: 1fr;
+    }
+    .stories article:first-child a {
+      grid-template-columns: 1fr;
+    }
+    .stories article:first-child img {
+      aspect-ratio: 2.35;
+    }
+    .stories article:not(:first-child) p {
+      display: none;
+    }
+  }
+</style>
 <script>
   const filter = document.querySelector<HTMLSelectElement>("#tema");
   if (filter) {

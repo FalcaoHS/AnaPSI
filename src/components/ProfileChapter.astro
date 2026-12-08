@@ -1,7 +1,7 @@
 ---
 import Credentials from "./Credentials.astro";
 import StoryThread from "./StoryThread.astro";
-import { professional as p } from "../config/professional";
+import { approved, professional as p } from "../config/professional";
 const video =
   p.apresentacao.status === "confirmado" ? p.apresentacao.valor : null;
 ---
@@ -43,7 +43,7 @@ const video =
           alt="Ana Paula em pé, com as mãos nos bolsos."
         />
       )}
-      <figcaption>{p.nome.valor}</figcaption>
+      {approved(p.nome) && <figcaption>{p.nome.valor}</figcaption>}
     </figure>
     <div class="listening-info">
       <StoryThread kind="escuta" />

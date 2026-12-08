@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getCollection } from "astro:content";
+import { magazineArticles } from "../config/magazine";
 export const GET: APIRoute = async ({ site }) => {
   const urls =
     import.meta.env.MODE === "release"
@@ -11,12 +11,9 @@ export const GET: APIRoute = async ({ site }) => {
           "/reflexoes/",
           "/contato/",
           "/privacidade/",
-          ...(
-            await getCollection(
-              "reflexoes",
-              ({ data }) => data.approved && !data.demo,
-            )
-          ).map(({ data }) => "/reflexoes/" + data.slug + "/"),
+          ...(await magazineArticles()).map(
+            ({ data }) => "/reflexoes/" + data.slug + "/",
+          ),
         ]
       : [];
   return new Response(

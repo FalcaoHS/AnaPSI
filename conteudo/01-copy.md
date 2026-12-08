@@ -7,7 +7,7 @@ H1: Existe um espaço para tudo o que você sente.
 Subtítulo: Um espaço de escuta, respeito e cuidado com a sua história, no seu tempo.
 CTA: Vamos conversar? / Conheça a psicoterapia.
 Respiro: Cada história merece ser ouvida.
-Identificação profissional (abaixo do hero): Ana Paula Santos · Psicóloga clínica · CRP 05/79600 (pendente) · Atendimento em consultório e online, após o expediente (confirmado pelo Hudson).
+Identificação profissional (abaixo do hero): Ana Paula Santos · Psicóloga clínica · CRP 05/79600 (pendente) · Atendimento em consultório e online (confirmado pelo Hudson).
 
 ## Identificação
 Como você tem se sentido ultimamente? Talvez alguma dessas frases faça sentido para você hoje.
@@ -30,7 +30,7 @@ Atendo adultos e jovens [DEMO] que estão passando por momentos de ansiedade, mu
 
 [DEMO] Sou formada em Psicologia e tenho formação complementar em Análise do Comportamento Aplicada (ABA).
 
-No atendimento, em consultório ou online após o expediente, procuro caminhar junto com você. Não para dizer o que fazer, mas para ajudar a entender o que está acontecendo e quais escolhas fazem sentido para a sua vida.
+No atendimento, em consultório ou online, procuro caminhar junto com você. Não para dizer o que fazer, mas para ajudar a entender o que está acontecendo e quais escolhas fazem sentido para a sua vida.
 
 Link: Conheça mais sobre o meu trabalho → /sobre
 
@@ -46,7 +46,7 @@ Psicologia clínica para adultos e jovens. Cada área abaixo é um ponto de part
 
 ## Modalidades
 - Presencial, em consultório (confirmado pelo Hudson). [DEMO] De segunda a sexta, em horário comercial. O endereço é informado no agendamento.
-- Online, após o expediente (confirmado pelo Hudson). [DEMO] À noite, depois do horário comercial, e aos sábados pela manhã, por chamada de vídeo em plataforma segura.
+- Online (confirmado pelo Hudson). [DEMO] Por chamada de vídeo em plataforma segura.
 
 Os horários exatos ainda precisam ser confirmados com a Ana Paula.
 

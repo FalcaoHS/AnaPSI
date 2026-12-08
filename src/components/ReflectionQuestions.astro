@@ -1,0 +1,109 @@
+---
+interface Props {
+  questions: string[];
+}
+const { questions } = Astro.props;
+import StoryThread from "./StoryThread.astro";
+---
+
+<section class="reflection-box" aria-label="Uma reflexão para levar com você">
+  <StoryThread kind="ramo" />
+  <h3>Uma reflexão para levar com você</h3>
+  <div data-slide hidden>
+    <p aria-live="polite"></p>
+    <div class="controls">
+      <button data-prev aria-label="Pergunta anterior">
+        ←
+      </button>
+      <small></small>
+      <button data-next aria-label="Próxima pergunta">
+        →
+      </button>
+    </div>
+  </div>
+  <details open>
+    <summary>Ver todas as perguntas</summary>
+    <ol>
+      {questions.map((q) => (
+        <li>{q}</li>
+      ))}
+    </ol>
+  </details>
+</section>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>(".reflection-box")) {
+    const questions = Array.from(
+      box.querySelectorAll("li"),
+      (li) => li.textContent,
+    );
+    const slide = box.querySelector<HTMLElement>("[data-slide]")!;
+    const prompt = slide.querySelector("p")!;
+    let index = 0;
+    function show(delta: number) {
+      index = (index + delta + questions.length) % questions.length;
+      prompt.textContent = questions[index];
+      slide.querySelector("small")!.textContent =
+        index + 1 + " de " + questions.length;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        prompt.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 230 });
+    }
+    box.querySelector("[data-prev]")!.addEventListener("click", () => show(-1));
+    box.querySelector("[data-next]")!.addEventListener("click", () => show(1));
+    box.querySelector("details")!.open = false;
+    show(0);
+    slide.hidden = false;
+  }
+</script>
+<style>
+  .reflection-box {
+    position: relative;
+    padding: clamp(24px, 5vw, 48px);
+    margin: 34px 0;
+    background: radial-gradient(ellipse at top right, #526548, #304335 73%);
+    color: #faf6e9;
+  }
+  .reflection-box :global(svg) {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 65px;
+    color: #cad2ad;
+    opacity: 0.45;
+  }
+  h3 {
+    font: 500 14px/1.5 var(--sans);
+    margin: 0 50px 22px 0;
+  }
+  [data-slide] p {
+    font: 500 clamp(29px, 3vw, 41px)/1.13 var(--serif);
+    max-width: 24ch;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0 12px;
+  }
+  button {
+    background: none;
+    border: 1px solid #b6c0a9;
+    border-radius: 50%;
+    color: inherit;
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+    cursor: pointer;
+  }
+  summary {
+    cursor: pointer;
+    font-size: 14px;
+    padding: 10px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+</style>

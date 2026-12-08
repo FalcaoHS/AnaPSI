@@ -8,14 +8,15 @@ reviewedAt: null
 approved: false
 demo: true
 tags: ["mudanças", "transições", "autoconhecimento"]
-image: null
-alt: null
+image: "/images/outono-800.webp"
+alt: "Caminho coberto por folhas de outono."
+questions: ["O que, hoje, já não faz sentido para mim como fazia antes?", "O que eu estou mantendo por escolha e o que estou mantendo por medo?", "Se eu não precisasse explicar para ninguém, o que eu mudaria?", "O que eu preciso para me sentir mais seguro nessa transição?"]
 references: []
 ---
 
 {/* [DEMO] Rascunho para demonstração, escrito a partir de temas dos posts públicos do Instagram. Precisa de revisão e aprovação da Ana Paula antes de publicar. Referências ainda não verificadas. */}
 
-# Mudar de rota também é uma forma de cuidar de si
+import ReflectionQuestions from "../../components/ReflectionQuestions.astro";
 
 > Mudar de rota também é uma forma de cuidar de si.
 > Não se cobre por ainda estar no processo.
@@ -58,10 +59,7 @@ Estar no processo é estar em algum lugar. Não é estar parado. É estar entend
 
 Algumas perguntas para esse momento:
 
-- O que, hoje, já não faz sentido para mim como fazia antes?
-- O que eu estou mantendo por escolha e o que estou mantendo por medo?
-- Se eu não precisasse explicar para ninguém, o que eu mudaria?
-- O que eu preciso para me sentir mais seguro nessa transição?
+<ReflectionQuestions questions={frontmatter.questions} />
 
 ## Mudanças trazem sentimentos misturados
 
@@ -74,8 +72,5 @@ Tentar escolher um só sentimento, como se fosse preciso estar "pronto" ou "deci
 A psicoterapia pode ser um lugar para falar sobre mudanças sem precisar ter uma resposta pronta. Um espaço para entender o que está pesando, o que ainda importa e quais caminhos fazem sentido para você.
 
 Se você está vivendo uma transição, ou pensando em uma, o primeiro contato pode ajudar a entender como funciona o atendimento. O atendimento é online e presencial.
-
-**Ana Paula Santos**
-Psicóloga clínica, CRP 05/79600
 
 *Este texto é educativo e não substitui acompanhamento profissional.*

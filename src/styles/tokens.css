@@ -9,3 +9,7 @@
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "DM Sans", system-ui, sans-serif;
 }
+:root {
+  --editorial-width: min(88%, 1160px);
+  --reading-width: min(88%, 684px);
+}

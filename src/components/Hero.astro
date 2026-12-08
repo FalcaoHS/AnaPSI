@@ -1,4 +1,5 @@
 ---
+import { approved, professional as p } from "../config/professional";
 import StoryThread from "./StoryThread.astro";
 ---
 
@@ -27,7 +28,7 @@ import StoryThread from "./StoryThread.astro";
         alt="Ana Paula sentada, com a mão junto ao queixo, em um ambiente claro."
       />
       <StoryThread />
-      <figcaption>Ana Paula Santos</figcaption>
+      {approved(p.nome) && <figcaption>{p.nome.valor}</figcaption>}
     </figure>
     <div class="invitation">
       <a class="contact" href="/contato/">

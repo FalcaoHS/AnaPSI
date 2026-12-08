@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { professional as p } from "../config/professional";
 interface Props {
+  articleImage?: string;
   title?: string;
   description?: string;
 }
@@ -26,7 +27,7 @@ const graph = {
     },
     {
       "@type": "Person",
-      name: p.nome.valor,
+      name: p.nome.status==="confirmado" ? p.nome.valor : "Ana Paula",
       ...(p.titulo.status === "confirmado" ? { jobTitle: p.titulo.valor } : {}),
     },
   ],
@@ -49,11 +50,19 @@ const graph = {
     <link rel="canonical" href={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta
+      property="og:type"
+      content={Astro.props.articleImage ? "article" : "website"}
+    />
     <meta property="og:url" content={url} />
     <meta
       property="og:image"
-      content={new URL(baseUrl + "images/ana-01-800.webp", Astro.site || url)}
+      content={
+        new URL(
+          Astro.props.articleImage || baseUrl + "images/ana-01-800.webp",
+          Astro.site || url,
+        )
+      }
     />
     <script
       is:inline

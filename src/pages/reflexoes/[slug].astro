@@ -1,23 +1,168 @@
 ---
-import Reading from "../../layouts/Reading.astro";
-import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import StoryThread from "../../components/StoryThread.astro";
+import { render } from "astro:content";
+import { magazineArticles, readingMinutes } from "../../config/magazine";
+import { professional as p } from "../../config/professional";
+import "../../styles/article.css";
 export async function getStaticPaths() {
-  return (await getCollection("reflexoes")).map((entry) => ({
+  const entries = await magazineArticles();
+  return entries.map((entry) => ({
     params: { slug: entry.data.slug },
-    props: { entry },
+    props: {
+      entry,
+      related: entries
+        .filter((x) => x.id !== entry.id)
+        .sort(
+          (a, b) =>
+            b.data.tags.filter((t) => entry.data.tags.includes(t)).length -
+            a.data.tags.filter((t) => entry.data.tags.includes(t)).length,
+        )
+        .slice(0, 3),
+    },
   }));
 }
-const { entry } = Astro.props;
+const { entry, related } = Astro.props;
 const { Content } = await render(entry);
+const d = entry.data,
+  base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const cover = base + (d.image || "/images/outono-800.webp");
+const url = new URL(Astro.url.pathname, Astro.site || Astro.url);
 ---
 
-<Reading
-  title={entry.data.title}
-  description={entry.data.description}
-  heading={false}
-  label="Entre Pensamentos"
+<Base
+  title={d.title + " | Entre Pensamentos"}
+  description={d.description}
+  articleImage={cover}
 >
-  {!entry.data.approved && <p class="review">Texto em revisão profissional.</p>}
-  <Content />
-  <a href="/reflexoes/">Todas as reflexões</a>
-</Reading>
+  <div class="read-line" aria-hidden="true">
+    <i></i>
+  </div>
+  <article class="feature">
+    <div class="feature-head">
+      <div>
+        <a class="return" href={base + "/reflexoes/"}>
+          ← Entre Pensamentos
+        </a>
+        <p class="category">{d.tags[0]}</p>
+        <h1>{d.title}</h1>
+        <p class="deck">{d.description}</p>
+        <p class="byline">
+          {d.author} · {readingMinutes(entry)} min de leitura
+        </p>
+        {(!d.approved || d.demo || !d.reviewedAt) && (
+          <small>Rascunho em revisão profissional</small>
+        )}
+        <div class="share">
+          <a
+            href={
+              "https://wa.me/?text=" +
+              encodeURIComponent(d.title + " " + url.href)
+            }
+          >
+            WhatsApp
+          </a>
+          <button hidden data-copy>
+            Copiar endereço
+          </button>
+          <button hidden data-native>
+            Compartilhar
+          </button>
+          <span role="status"></span>
+        </div>
+      </div>
+      <img class="cover-photo" src={cover} alt={d.alt || ""} />
+    </div>
+    <div class="reading-column">
+      <div class="prose">
+        <Content />
+      </div>
+      <div class="author-sign">
+        {(import.meta.env.DEV || p.fotos.status === "confirmado") && (
+          <img
+            src={base + "/images/ana-03-240.webp"}
+            alt=""
+            width="88"
+            height="110"
+          />
+        )}
+        <div>
+          <small>Sobre a autora</small>
+          <h2>{d.author}</h2>
+          {p.titulo.status === "confirmado" && <p>{p.titulo.valor}</p>}
+          {p.crp.status === "confirmado" && <p>CRP {p.crp.valor}</p>}
+          {p.modalidades.status === "confirmado" && (
+            <p>{p.modalidades.valor}.</p>
+          )}
+          <a href={base + "/sobre/"}>Conheça Ana Paula</a>
+        </div>
+      </div>
+      <div class="quiet-end">
+        <StoryThread kind="vento" />
+        <p>
+          Se esta leitura tocou em algo seu, você pode{" "}
+          <a href={base + "/psicoterapia/"}>conhecer a psicoterapia</a> ou{" "}
+          <a href={base + "/contato/"}>começar uma conversa</a>, no seu tempo.
+        </p>
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="related-ed">
+      <h2>Outros caminhos de reflexão</h2>
+      <div class="related-list">
+        {related.map((a) => (
+          <a href={base + "/reflexoes/" + a.data.slug + "/"}>
+            <img
+              src={base + (a.data.image || "/images/outono-800.webp")}
+              alt=""
+              loading="lazy"
+            />
+            <small>{a.data.tags[0]}</small>
+            <h3>{a.data.title}</h3>
+            <span>{readingMinutes(a)} min de leitura →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+<script>
+  const share = document.querySelector<HTMLElement>(".share")!;
+  const copy = share.querySelector<HTMLButtonElement>("[data-copy]")!;
+  const native = share.querySelector<HTMLButtonElement>("[data-native]")!;
+  const status = share.querySelector<HTMLElement>("[role=status]")!;
+  if (navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = "Endereço copiado.";
+      } catch {
+        status.textContent = "Copie o endereço pela barra do navegador.";
+      }
+    };
+  }
+  if (typeof navigator.share === "function") {
+    native.hidden = false;
+    native.onclick = async () => {
+      try {
+        await navigator.share({ title: document.title, url: location.href });
+      } catch (e) {
+        if (!(e instanceof DOMException && e.name === "AbortError"))
+          status.textContent = "Compartilhamento indisponível.";
+      }
+    };
+  }
+  const line = document.querySelector<HTMLElement>(".read-line i")!;
+  const article = document.querySelector<HTMLElement>(".feature")!;
+  function progress() {
+    const end = article.getBoundingClientRect().bottom + scrollY - innerHeight;
+    line.style.transform =
+      "scaleX(" + Math.min(1, scrollY / Math.max(1, end)) + ")";
+  }
+  addEventListener("scroll", progress, { passive: true });
+  new ResizeObserver(progress).observe(article);
+  addEventListener("resize", progress);
+  progress();
+</script>

@@ -1,11 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import StoryThread from "../components/StoryThread.astro";
-import { professional as p } from "../config/professional";
+import { approved, professional as p } from "../config/professional";
 const images = import.meta.env.BASE_URL.replace(/\/$/, "") + "/images/";
 const message =
   "Olá, Ana Paula! Gostaria de saber um pouco mais sobre como funciona o seu atendimento.";
-const phone = p.whatsapp.valor;
+const phone = approved(p.whatsapp);
+const channels = [
+  { label: "E-mail", url: approved(p.email) && "mailto:" + p.email.valor },
+  { label: "Instagram", url: approved(p.instagram) },
+  { label: "LinkedIn", url: approved(p.linkedin) },
+].filter((item) => item.url);
 ---
 
 <Base
@@ -54,30 +59,34 @@ const phone = p.whatsapp.valor;
         )}
         <p class="aside">No seu tempo, sem precisar explicar tudo agora.</p>
       </div>
-      <figure class="contact-portrait">
-        <img
-          src={images + "ana-03-800.webp"}
-          srcset={
-            images +
-            "ana-03-480.webp 480w, " +
-            images +
-            "ana-03-800.webp 800w, " +
-            images +
-            "ana-03-1122.webp 1122w"
-          }
-          sizes="(max-width: 700px) 78vw, 400px"
-          alt="Retrato de Ana Paula Santos"
-          fetchpriority="high"
-        />
-        <span>
-          <StoryThread kind="ramo" />
-        </span>
-      </figure>
-      <nav aria-label="Outros canais de contato" class="secondary">
-        <a href={"mailto:" + p.email.valor}>E-mail</a>
-        <a href={p.instagram.valor}>Instagram</a>
-        <a href={p.linkedin.valor}>LinkedIn</a>
-      </nav>
+      {(import.meta.env.DEV || approved(p.fotos)) && (
+        <figure class="contact-portrait">
+          <img
+            src={images + "ana-03-800.webp"}
+            srcset={
+              images +
+              "ana-03-480.webp 480w, " +
+              images +
+              "ana-03-800.webp 800w, " +
+              images +
+              "ana-03-1122.webp 1122w"
+            }
+            sizes="(max-width: 700px) 78vw, 400px"
+            alt="Retrato de Ana Paula Santos"
+            fetchpriority="high"
+          />
+          <span>
+            <StoryThread kind="ramo" />
+          </span>
+        </figure>
+      )}
+      {channels.length > 0 && (
+        <nav aria-label="Outros canais de contato" class="secondary">
+          {channels.map((item) => (
+            <a href={item.url!}>{item.label}</a>
+          ))}
+        </nav>
+      )}
     </div>
   </section>
   <section class="modes">
@@ -96,9 +105,6 @@ const phone = p.whatsapp.valor;
           </figure>
         ))}
       </div>
-      <p class="caption">
-        Imagens ilustrativas das modalidades de atendimento.
-      </p>
     </div>
   </section>
   <section class="closing-note">
@@ -109,7 +115,7 @@ const phone = p.whatsapp.valor;
 </Base>
 <style>
   .contact-wrap {
-    width: min(88%, 1160px);
+    width: var(--editorial-width);
     margin-inline: auto;
   }
   .intro {
@@ -117,11 +123,11 @@ const phone = p.whatsapp.valor;
   }
   .opening-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 210px);
     grid-template-areas: "invite portrait" "channels portrait";
     column-gap: 6%;
     align-content: center;
-    min-height: 560px;
+    max-width: 900px;
     padding-block: 34px;
   }
   .contact-invitation {
@@ -143,7 +149,7 @@ const phone = p.whatsapp.valor;
     border-top: 1px solid;
   }
   h1 {
-    font-size: clamp(52px, 5.3vw, 82px);
+    font-size: clamp(48px, 5vw, 72px);
     line-height: 0.98;
     letter-spacing: -0.045em;
     margin: 18px 0;
@@ -179,8 +185,7 @@ const phone = p.whatsapp.valor;
     display: block;
     font: 12px/1.6 var(--sans);
   }
-  .aside,
-  .caption {
+  .aside {
     font-size: 13px;
     color: #555c50;
   }
@@ -191,7 +196,7 @@ const phone = p.whatsapp.valor;
     grid-area: portrait;
     align-self: center;
     justify-self: center;
-    width: min(100%, 400px);
+    width: min(100%, 210px);
     aspect-ratio: 4/5;
     position: relative;
   }
@@ -204,7 +209,7 @@ const phone = p.whatsapp.valor;
   }
   .contact-portrait img {
     object-position: 50% 35%;
-    border-radius: 45% 45% 3px 3px;
+    border-radius: 50%;
   }
   .contact-portrait span {
     position: absolute;
@@ -300,7 +305,7 @@ const phone = p.whatsapp.valor;
       padding-block: 30px 14px;
     }
     .contact-portrait {
-      width: min(78vw, 320px);
+      width: min(50vw, 190px);
     }
     h1 {
       font-size: clamp(46px, 11vw, 64px);
@@ -322,5 +327,15 @@ const phone = p.whatsapp.valor;
     .closing-note {
       padding-bottom: 42px;
     }
+  }
+  .opening-grid:not(:has(.contact-portrait)) {
+    grid-template-columns: 1fr;
+    grid-template-areas: "invite" "channels";
+    min-height: auto;
+    padding-block: 64px;
+  }
+  .opening-grid:not(:has(.contact-portrait)) .contact-invitation {
+    max-width: 720px;
+    margin: auto;
   }
 </style>

@@ -1,9 +1,46 @@
 ---
-import Reading from "../layouts/Reading.astro";
+import Base from "../layouts/Base.astro";
+import StoryThread from "../components/StoryThread.astro";
 ---
 
-<Reading
-  title="Parece que esta página tomou outro caminho."
-  description="Página não encontrada."
-  label="404"
-/>
+<Base
+  title="Página não encontrada | Ana Paula"
+  description="Retorne ao início do site."
+>
+  <section class="lost">
+    <StoryThread kind="vento" />
+    <p>404</p>
+    <h1>
+      Este caminho
+      <br /> não leva a uma página.
+    </h1>
+    <a href="/">Voltar ao início →</a>
+  </section>
+</Base>
+<style>
+  .lost {
+    text-align: center;
+    padding: clamp(36px, 6vw, 80px) 6%;
+  }
+  .lost :global(svg) {
+    width: 145px;
+    height: 85px;
+    margin: auto;
+  }
+  .lost p {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+  }
+  .lost h1 {
+    font-size: clamp(40px, 5vw, 72px);
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    margin: 14px 0 20px;
+  }
+  .lost a {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--oliva);
+    color: var(--linho);
+  }
+</style>
