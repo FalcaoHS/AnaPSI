@@ -20,7 +20,7 @@ Cada HTML em `docs/direcao-artistica/paginas-internas/` é uma composição pró
 
 ## Confirmado e usado
 
-- Atendimento em consultório e online, após o expediente.
+- Atendimento online e presencial.
 - WhatsApp +55 21 99284-1630 e a mensagem de primeiro contato já gravada.
 - Retratos e fotografias que já estão no acervo do site. Nenhum rosto foi gerado.
 

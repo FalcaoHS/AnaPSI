@@ -73,7 +73,7 @@ Tentar escolher um só sentimento, como se fosse preciso estar "pronto" ou "deci
 
 A psicoterapia pode ser um lugar para falar sobre mudanças sem precisar ter uma resposta pronta. Um espaço para entender o que está pesando, o que ainda importa e quais caminhos fazem sentido para você.
 
-Se você está vivendo uma transição, ou pensando em uma, o primeiro contato pode ajudar a entender como funciona o atendimento. Atendo em consultório e também online, após o expediente.
+Se você está vivendo uma transição, ou pensando em uma, o primeiro contato pode ajudar a entender como funciona o atendimento. O atendimento é online e presencial.
 
 **Ana Paula Santos**
 Psicóloga clínica, CRP 05/79600

@@ -76,7 +76,7 @@ Não existe uma resposta certa para todas as pessoas. Essas perguntas servem par
 
 Na psicoterapia, é possível olhar para esses padrões com tempo e sem julgamento. Entender de onde vem a dificuldade de dizer não, perceber em quais relações ela aparece mais e experimentar outras formas de se posicionar.
 
-Se esse tema faz sentido para você, o primeiro contato é uma boa oportunidade para tirar dúvidas sobre o atendimento e a disponibilidade. Atendo em consultório e também online, após o expediente.
+Se esse tema faz sentido para você, o primeiro contato é uma boa oportunidade para tirar dúvidas sobre o atendimento e a disponibilidade. O atendimento é online e presencial.
 
 **Ana Paula Santos**
 Psicóloga clínica, CRP 05/79600

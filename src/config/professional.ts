@@ -7,7 +7,7 @@ export const professional = {
   crp: campo("05/79600", "pendente"),
   titulo: campo("Psicóloga clínica", "pendente"),
   modalidades: campo(
-    "Atendimento em consultório e online, após o expediente",
+    "Atendimento online e presencial",
     "confirmado",
   ),
   bio: campo("conteudo/01-copy.md#sobre", "demo"),

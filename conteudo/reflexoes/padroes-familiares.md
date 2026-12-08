@@ -69,7 +69,7 @@ Nesses momentos, é importante lembrar que mudar não exige convencer todo mundo
 
 Na psicoterapia, é possível olhar para esses padrões com calma, entender de onde vêm e pensar em outras formas de se relacionar consigo e com os outros. Sem pressa e sem julgamento.
 
-Se você se reconhece nesse tema, o primeiro contato é uma oportunidade para conhecer a proposta de atendimento. Atendo em consultório e também online, após o expediente.
+Se você se reconhece nesse tema, o primeiro contato é uma oportunidade para conhecer a proposta de atendimento. O atendimento é online e presencial.
 
 **Ana Paula Santos**
 Psicóloga clínica, CRP 05/79600
