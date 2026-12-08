@@ -1,5 +1,14 @@
 ---
 import { approved, professional as p } from "../config/professional";
+const phone = approved(p.whatsapp);
+const bookingUrl =
+  phone &&
+  "https://wa.me/" +
+    phone.replace(/\D/g, "") +
+    "?text=" +
+    encodeURIComponent(
+      "Olá, Ana Paula! Gostaria de saber quais horários estão disponíveis para agendar uma sessão.",
+    );
 ---
 
 <header>
@@ -17,6 +26,11 @@ import { approved, professional as p } from "../config/professional";
     <a href="/psicoterapia/">Psicoterapia</a>
     <a href="/reflexoes/">Reflexões</a>
     <a href="/contato/">Contato</a>
+    {bookingUrl && (
+      <a class="booking" href={bookingUrl} aria-label="Agendar pelo WhatsApp">
+        AGENDAR
+      </a>
+    )}
   </nav>
 </header>
 
@@ -45,11 +59,23 @@ import { approved, professional as p } from "../config/professional";
     position: relative;
     text-decoration: none;
   }
-  .nav a:last-child {
+  .nav a[href="/contato/"] {
     color: var(--destaque);
     font-weight: 500;
   }
-  .nav a::after {
+  .nav .booking {
+    background: var(--oliva);
+    color: white;
+    border-radius: 4px;
+    padding: 0 16px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+  }
+  .nav .booking:hover {
+    background: #23392b;
+  }
+  .nav a:not(.booking)::after {
     content: "";
     position: absolute;
     pointer-events: none;
@@ -69,10 +95,34 @@ import { approved, professional as p } from "../config/professional";
       transition: transform 0.24s ease-out;
     }
   }
+  @media (min-width: 751px) and (max-width: 980px) {
+    .nav {
+      gap: 12px;
+    }
+    header {
+      padding-inline: 3%;
+    }
+  }
   @media (max-width: 750px) {
+    .nav {
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav .booking {
+      padding-inline: 9px;
+      font-size: 11px;
+    }
     header {
       gap: 2px;
       padding-block: 9px 1px;
+    }
+  }
+  @media (max-width: 380px) {
+    header {
+      padding-inline: 10px;
+    }
+    .nav a {
+      font-size: 13px;
     }
   }
 </style>
