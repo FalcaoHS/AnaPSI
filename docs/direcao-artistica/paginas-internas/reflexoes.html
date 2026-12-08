@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estudo — Entre Pensamentos</title>
+    <link rel="stylesheet" href="estudo.css" />
+  </head>
+  <body>
+    <header class="site">
+      <a class="identity" href="sobre.html">
+        <img src="../../../public/images/marca-horizontal.svg" width="938" height="164" alt="Ana Paula Santos · Psicóloga clínica" />
+        <small>CRP 05/79600</small>
+      </a>
+      <nav class="primary" aria-label="Principal">
+        <a href="sobre.html">Sobre</a>
+        <a href="psicoterapia.html">Psicoterapia</a>
+        <a href="reflexoes.html" aria-current="page">Reflexões</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </header>
+    <main>
+      <header class="mast">
+        <p class="name">Entre Pensamentos</p>
+        <p class="folio" style="justify-content: center">Caderno · rascunhos</p>
+        <h1>Rotas, limites e histórias que se repetem.</h1>
+      </header>
+      <p class="draft-note pending">Nenhum destes artigos está aprovado para publicação. O estudo mostra a revista; o site continua tratando-os como rascunho.</p>
+      <div class="filters" role="toolbar" aria-label="Filtrar por tema">
+        <button type="button" aria-pressed="true" data-filter="">Todos</button>
+        <button type="button" aria-pressed="false" data-filter="mudanças">Mudanças</button>
+        <button type="button" aria-pressed="false" data-filter="limites">Limites</button>
+        <button type="button" aria-pressed="false" data-filter="padrões">Padrões familiares</button>
+      </div>
+      <section class="issue">
+        <article class="lead" data-temas="mudanças">
+          <img src="ativos/capa-rota.jpg" alt="Dois caminhos de terra se separam num jardim ao fim da tarde." />
+          <div class="card">
+            <small>Mudanças</small>
+            <h2><a href="artigo.html">Mudar de rota também é uma forma de cuidar de si</a></h2>
+            <p>Sobre mudanças de plano, a cobrança de continuar o que já não faz sentido e o tempo que cada processo leva.</p>
+          </div>
+        </article>
+        <div class="side">
+          <a href="artigo.html" data-temas="limites">
+            <img src="ativos/capa-limite.jpg" alt="Uma xícara vazia e um ramo de oliveira sobre linho." />
+            <small>Limites</small>
+            <h3>Dizer não sem culpa</h3>
+            <p>Por que dizer não pesa tanto, e o que a culpa depois do não costuma dizer.</p>
+          </a>
+          <a href="artigo.html" data-temas="padrões">
+            <img src="ativos/capa-padroes.jpg" alt="Sombras de folhas de oliveira sobre uma parede de reboco." />
+            <small>Padrões familiares</small>
+            <h3>Não estamos condenados a repetir nossa história</h3>
+            <p>Como padrões familiares aparecem nas escolhas, e por que percebê-los abre outra possibilidade.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <img src="../../../public/images/marca-marfim.svg" alt="" />
+        <p>Este site oferece informações educativas e não substitui avaliação profissional. Não é um canal de atendimento de emergência.</p>
+      </div>
+    </footer>
+    <script>
+      const buttons = [...document.querySelectorAll("[data-filter]")];
+      const pieces = [...document.querySelectorAll("[data-temas]")];
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          const theme = button.dataset.filter;
+          pieces.forEach((piece) => {
+            piece.hidden = Boolean(theme) && !piece.dataset.temas.includes(theme);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
