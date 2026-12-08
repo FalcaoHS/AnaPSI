@@ -50,9 +50,11 @@
 .presentation-media img,
 .presentation-media video {
   width: 100%;
+  height: auto;
   display: block;
-  aspect-ratio: 4/4.1;
+  aspect-ratio: 1122 / 1402;
   object-fit: cover;
+  object-position: center;
 }
 .presentation-media figcaption {
   text-align: right;
@@ -335,8 +337,8 @@
     align-self: center;
   }
   .presentation-media img {
-    aspect-ratio: 0.78;
-    object-position: 55% 50%;
+    aspect-ratio: 1122 / 1402;
+    object-position: center;
   }
   .presentation-media figcaption {
     font-size: 21px;

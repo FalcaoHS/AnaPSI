@@ -128,7 +128,7 @@ h1 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center;
   display: block;
   border: 1px solid #958475;
   padding: 4px;
@@ -216,8 +216,9 @@ h1 em {
     grid-row: 3;
   }
   .portrait img {
-    height: clamp(180px, 55vw, 265px);
-    object-position: center 18%;
+    height: auto;
+    aspect-ratio: 1122 / 1402;
+    object-position: center;
   }
   .portrait figcaption {
     font-size: 16px;
@@ -315,14 +316,15 @@ header {
 }
 .portrait {
   right: 8%;
-  width: 27.6%;
-  height: 84%;
-  top: 4%;
+  width: min(32%, 430px);
+  height: auto;
+  aspect-ratio: 1122 / 1402;
+  top: 6%;
 }
 .portrait img {
   border: 0;
   padding: 0;
-  object-position: center 21%;
+  object-position: center;
 }
 .portrait figcaption {
   padding-right: 10px;
@@ -657,7 +659,8 @@ summary:focus-visible {
     width: 100%;
   }
   .portrait img {
-    height: clamp(200px, 60vw, 345px);
+    height: auto;
+    aspect-ratio: 1122 / 1402;
   }
   .portrait .fio {
     width: 62px;

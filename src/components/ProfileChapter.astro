@@ -18,7 +18,7 @@ const video =
           <video
             controls
             preload="none"
-            poster="/images/mesa-800.webp"
+            poster="/images/ana-02-800.webp"
             aria-label="Apresentação de Ana Paula Santos"
           >
             <source src={video.arquivo} type="video/mp4" />
@@ -34,13 +34,13 @@ const video =
         </div>
       ) : (
         <img
-          src="/images/mesa-800.webp"
-          srcset="/images/mesa-480.webp 480w, /images/mesa-800.webp 800w"
-          sizes="(max-width:750px) 80vw,36vw"
-          width="800"
-          height="825"
+          src="/images/ana-02-800.webp"
+          srcset="/images/ana-02-480.webp 480w, /images/ana-02-800.webp 800w, /images/ana-02-1122.webp 1122w"
+          sizes="(max-width:750px) 80vw, 36vw"
+          width="1122"
+          height="1402"
           loading="lazy"
-          alt="Ana Paula sentada à mesa com o notebook aberto."
+          alt="Ana Paula em pé, com as mãos nos bolsos."
         />
       )}
       <figcaption>{p.nome.valor}</figcaption>

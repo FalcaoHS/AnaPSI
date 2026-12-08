@@ -77,7 +77,7 @@ FAQ:
 - **Preciso saber exatamente o que falar?** Não é necessário chegar com um roteiro pronto; dúvidas podem fazer parte do primeiro encontro.
 - **Posso perguntar sobre a abordagem?** Sim, o primeiro contato pode esclarecer como funciona a proposta de atendimento.
 - **Quanto dura uma sessão?** [DEMO] Cada sessão dura cerca de 50 minutos.
-- **O atendimento é online ou presencial?** Os dois. O atendimento presencial acontece em consultório (confirmado pelo Hudson). O online é feito após o expediente (confirmado pelo Hudson), por chamada de vídeo [DEMO: horários exatos e plataforma a confirmar]. Você escolhe o formato que funciona melhor para a sua rotina.
+- **O atendimento é online ou presencial?** Os dois. O atendimento é online e presencial. Você escolhe o formato que funciona melhor para a sua rotina.
 - **Como agendar?** [DEMO] É só mandar uma mensagem pelo WhatsApp ou um e-mail para anapaulasantospsi8@gmail.com contando se prefere consultório ou online. Eu respondo com os horários disponíveis e combinamos o primeiro encontro.
 - **Como saber valores e disponibilidade?** Entre em contato pelo canal profissional. [DEMO] Os valores são informados no primeiro contato.
 - **E se eu precisar desmarcar?** [DEMO] Peço que você avise com pelo menos 24 horas de antecedência, para que o horário possa ser oferecido a outra pessoa.
